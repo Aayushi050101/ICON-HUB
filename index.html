@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    html, body { min-width: 900px; min-height: 600px; }
+  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Copco Group - Icon Hub</title>
+  <style>
+    :root {
+      --ac-teal: #054E5A;
+      --ac-gray: #A1A9B4;
+      --ac-gold: #E1B77E;
+      --ac-white: #FFFFFF;
+
+      --ac-accent-green: #5D7875;
+      --ac-accent-light-green: #CED9D7;
+      --ac-accent-blue: #123F6D;
+
+      --ac-soft-peach: #F68363;
+      --ac-brick-red: #C03627;
+      --ac-grape-purple: #9E1F63;
+      --ac-grass-green: #4C9F70;
+      --ac-sky-blue: #ADD9F4;
+      --ac-vibrant-yellow: #EEB500;
+
+      --bg: #F6F8FA;
+      --text: #16313A;
+      --muted: #5F6B72;
+      --card: #FFFFFF;
+      --border: #D8E0E5;
+      --shadow: 0 10px 24px rgba(5, 78, 90, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f7fafb 0%, #eef3f5 100%);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 100%;
+      margin: 0;
+      padding: 0 0 64px;
+    }
+
+    .page-inner {
+      max-width: 100%;
+      margin: 0;
+      padding: 0 40px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--ac-white) 0%, #f0f5f7 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 32px 28px;
+      box-shadow: 0 4px 24px rgba(5,78,90,0.07);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(225, 183, 126, 0.16), transparent 24%),
+        radial-gradient(circle at left bottom, rgba(5, 78, 90, 0.08), transparent 30%);
+      pointer-events: none;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-mark {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: var(--ac-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ac-white);
+      font-size: 30px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(5, 78, 90, 0.18);
+    }
+
+    .brand-copy h1 {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1.05;
+      color: var(--ac-teal);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-copy p {
+      margin: 10px 0 0;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .controls {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr auto;
+      gap: 14px;
+      align-items: end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ac-teal);
+    }
+
+    .search-wrap {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--ac-white);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--ac-teal);
+      box-shadow: 0 0 0 4px rgba(5, 78, 90, 0.12);
+    }
+
+    select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--ac-white);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%23054E5A' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--ac-teal);
+      color: var(--ac-white);
+      box-shadow: 0 8px 18px rgba(5, 78, 90, 0.2);
+    }
+
+    .btn-secondary {
+      background: var(--ac-gold);
+      color: #2f2414;
+      box-shadow: 0 8px 18px rgba(225, 183, 126, 0.28);
+    }
+
+    .btn-light {
+      background: var(--ac-white);
+      color: var(--ac-teal);
+      border: 1px solid var(--border);
+    }
+
+    .toolbar {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: var(--ac-white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .results-meta {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* REPLACE WITH */
+    .legend {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch {
+      border-radius: 8px;
+      padding: 5px 10px 5px 28px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      position: relative;
+      min-width: 130px;
+    }
+
+    .swatch::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.45);
+    }
+
+    .swatch.light {
+      color: #21343b;
+      border: 1px solid var(--border);
+    }
+
+    .swatch.light::before {
+      background: rgba(0,0,0,0.15);
+    }
+
+    .swatch strong {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .swatch span {
+      font-size: 10px;
+      opacity: 0.85;
+      font-family: monospace;
+    }
+
+    .section-title {
+      margin: 32px 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .icon-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(5,78,90,0.05);
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .icon-card:hover {
+      box-shadow: 0 6px 22px rgba(5,78,90,0.11);
+      transform: translateY(-2px);
+    }
+
+    .icon-preview {
+      background: linear-gradient(160deg, rgba(5,78,90,0.04), rgba(161,169,180,0.07));
+      border: 1px solid #e4eaee;
+      border-radius: 10px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .icon-preview svg {
+      width: 52px !important;
+      height: 52px !important;
+      max-width: 52px !important;
+      max-height: 52px !important;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .icon-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ac-teal);
+      text-transform: capitalize;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: -4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: row !important;
+      gap: 6px;
+      margin-top: auto;
+      justify-content: flex-start;
+      width: 100%;
+    }
+
+    .card-actions button {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      padding: 8px 16px !important;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+
+    .card-actions button {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      padding: 8px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+
+    .card-actions .btn-primary {
+      min-width: 60px;
+    }
+
+    .card-actions .btn-light {
+      min-width: 50px;
+    }
+
+    .empty-state {
+      margin-top: 14px;
+      background: var(--ac-white);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 920px) {
+      .page {
+        padding: 24px 24px 48px;
+      }
+      .controls {
+        grid-template-columns: 1fr;
+      }
+      .toolbar {
+        align-items: stretch;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 16px 16px 40px;
+      }
+      .hero {
+        padding: 18px 20px 22px;
+      }
+      .icon-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+      .brand-copy h1 {
+        font-size: 30px;
+      }
+      .brand-copy p {
+        font-size: 15px;
+      }
+      .search-wrap {
+        flex-direction: column;
+      }
+
+      .card-actions {
+        flex-direction: row;
+      }
+    }
+   /* ── Header: logo left + centered title ── */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      min-height: 52px;
+    }
+
+    .header-atlas-logo {
+      flex-shrink: 0;
+    }
+
+    .brand-center-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .icon-hub-label {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: #E1B77E;
+      text-transform: uppercase;
+      text-shadow: 0 1px 8px rgba(225,183,126,0.25);
+    }
+
+    /* ── Old unused classes ── */
+    .brand-copy { display: none; }
+    .brand-mark  { display: none; }
+    .brand-row   { display: none; }
+
+    /* ══════════════════════════════════════════════
+       PAGE HEADER — outside the hero box
+    ══════════════════════════════════════════════ */
+    .page-header {
+      display: flex;
+      align-items: center;
+      position: relative;
+      margin-bottom: 0;
+      min-height: 110px;
+      background: #054E5A;
+      border-radius: 0;
+      padding: 0 52px;
+      box-shadow: 0 6px 32px rgba(5,78,90,0.28);
+    }
+
+    .page-header-logo {
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .page-header-logo svg {
+      display: block;
+      height: 82px;
+      width: auto;
+    }
+
+    .page-header-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .icon-hub-label {
+      display: block;
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .icon-hub-sub {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--ac-gold);
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    /* ══════════════════════════════════════════════
+       BIGGER controls — inputs, select, buttons
+    ══════════════════════════════════════════════ */
+    input[type="text"] {
+      padding: 14px 18px !important;
+      font-size: 15px !important;
+      border-radius: 12px !important;
+    }
+
+    select {
+      padding: 14px 40px 14px 18px !important;
+      font-size: 15px !important;
+      border-radius: 12px !important;
+    }
+
+    button {
+      padding: 14px 24px !important;
+      font-size: 15px !important;
+      border-radius: 12px !important;
+    }
+
+    .label {
+      font-size: 13px !important;
+    }
+
+    .controls {
+      gap: 16px !important;
+    }
+
+    /* ── How to Use button + modal ── */
+    .how-to-btn {
+      margin-left: auto;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.55) !important;
+      color: #fff !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      padding: 10px 22px !important;
+      border-radius: 8px !important;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      transition: background 0.2s ease;
+    }
+    .how-to-btn:hover { background: rgba(255,255,255,0.26); }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5,30,36,0.55);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 36px 40px 32px;
+      max-width: 560px;
+      width: 92%;
+      box-shadow: 0 24px 64px rgba(5,78,90,0.22);
+      position: relative;
+    }
+    .modal-box h3 {
+      margin: 0 0 20px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #054E5A;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 20px;
+      background: none;
+      border: none !important;
+      font-size: 22px;
+      color: #A1A9B4;
+      cursor: pointer;
+      padding: 4px 8px !important;
+      line-height: 1;
+    }
+    .modal-close:hover { color: #054E5A; }
+    .how-to-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .how-to-step:last-child { margin-bottom: 0; }
+    .step-num {
+      min-width: 34px; height: 34px;
+      background: #054E5A;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 15px;
+    }
+    .step-num.gold { background: #E1B77E; color: #2f2414; }
+    .step-text strong { display: block; color: #054E5A; font-size: 14px; margin-bottom: 2px; }
+    .step-text span { font-size: 13px; color: #5F6B72; line-height: 1.5; }
+
+    /* content wrapper for below-ribbon sections */
+    .page-inner { max-width: 1400px; margin: 0 auto; padding: 0 52px; }
+
+    @media (max-width: 640px) {
+      .page-header { padding: 0 20px; min-height: 80px; }
+      .page-inner { padding: 0 16px; }
+    }
+
+    /* Hero card — glassmorphism feel */
+    .hero {
+      background: #ffffff !important;
+      border: none !important;
+      border-radius: 24px !important;
+      box-shadow: 0 4px 32px rgba(5,78,90,0.08), 0 1px 4px rgba(5,78,90,0.06) !important;
+      padding: 32px 36px 36px !important;
+    }
+
+    /* Search input */
+    input[type="text"] {
+      border: 1.5px solid #d0dde0 !important;
+      border-radius: 12px !important;
+      padding: 13px 16px !important;
+      font-size: 14px !important;
+      background: #f7fafb !important;
+      transition: all 0.2s ease !important;
+    }
+    input[type="text"]:focus {
+      background: #fff !important;
+      border-color: #054E5A !important;
+      box-shadow: 0 0 0 4px rgba(5,78,90,0.10) !important;
+    }
+
+    /* Select dropdown */
+    select {
+      border: 1.5px solid #d0dde0 !important;
+      border-radius: 12px !important;
+      padding: 13px 16px !important;
+      background-color: #f7fafb !important;
+    }
+    select:focus {
+      background-color: #fff !important;
+      border-color: #054E5A !important;
+    }
+
+    /* Search button */
+    .btn-primary {
+      border-radius: 12px !important;
+      box-shadow: 0 4px 14px rgba(5,78,90,0.22) !important;
+      letter-spacing: 0.04em !important;
+      font-size: 14px !important;
+      padding: 13px 28px !important;
+      transition: all 0.2s ease !important;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 8px 24px rgba(5,78,90,0.30) !important;
+      transform: translateY(-2px) !important;
+    }
+
+    /* Reset / SVG light buttons */
+    .btn-light {
+      border-radius: 12px !important;
+      border: 1.5px solid #d0dde0 !important;
+      background: #fff !important;
+      color: #054E5A !important;
+      font-weight: 700 !important;
+      transition: all 0.2s ease !important;
+    }
+    .btn-light:hover {
+      border-color: #054E5A !important;
+      background: #f0f7f8 !important;
+    }
+
+    /* Small reset button */
+    #resetBtn {
+      font-size: 11px !important;
+      padding: 6px 14px !important;
+      border-radius: 8px !important;
+      border: 1.5px solid #d0dde0 !important;
+      background: #fff !important;
+      color: #A1A9B4 !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.04em !important;
+      box-shadow: none !important;
+      align-self: center !important;
+    }
+    #resetBtn:hover {
+      border-color: #054E5A !important;
+      color: #054E5A !important;
+      background: #f0f7f8 !important;
+    }
+
+    /* Section title */
+    .section-title {
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.18em !important;
+      color: #A1A9B4 !important;
+      text-transform: uppercase !important;
+      margin: 32px 0 14px !important;
+    }
+
+    /* Icon cards */
+    .icon-card {
+      background: #ffffff !important;
+      border: 1px solid #e8eef0 !important;
+      border-radius: 18px !important;
+      box-shadow: 0 2px 12px rgba(5,78,90,0.05) !important;
+      padding: 18px 16px 14px !important;
+      transition: box-shadow 0.22s ease, transform 0.18s ease !important;
+    }
+    .icon-card:hover {
+      box-shadow: 0 10px 32px rgba(5,78,90,0.13) !important;
+      transform: translateY(-3px) !important;
+      border-color: #c2d8dc !important;
+    }
+
+    /* Icon preview box */
+    .icon-preview {
+      border-radius: 14px !important;
+      border: 1px solid #edf2f4 !important;
+      background: linear-gradient(145deg, #f4f8f9, #edf3f5) !important;
+      height: 96px !important;
+    }
+
+    /* Icon name */
+    .icon-name {
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      color: #1a3a40 !important;
+      letter-spacing: 0.01em !important;
+    }
+
+    /* Color dot next to Color: text */
+    .icon-sub {
+      font-size: 11px !important;
+      color: #A1A9B4 !important;
+    }
+
+    /* Card PNG/SVG buttons */
+    .card-actions button {
+      border-radius: 10px !important;
+      font-size: 11.5px !important;
+      padding: 7px 14px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.03em !important;
+    }
+
+    /* Brand palette swatches */
+    .palette-grid {
+      gap: 10px !important;
+    }
+    .swatch {
+      border-radius: 14px !important;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08) !important;
+      transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .swatch:hover {
+      transform: translateY(-3px) scale(1.03) !important;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.13) !important;
+    }
+
+    /* Footer */
+    .footer-note {
+      color: #b0bec5 !important;
+      font-size: 12px !important;
+      text-align: center !important;
+      margin-top: 48px !important;
+      letter-spacing: 0.03em !important;
+    }
+
+    /* ── Custom Icon Upload Zone ── */
+    .upload-section {
+      margin: 32px 0 8px;
+    }
+    .upload-zone {
+      border: 2.5px dashed #A1A9B4;
+      border-radius: 18px;
+      background: #f7fafb;
+      padding: 36px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+    }
+    .upload-zone.drag-over {
+      border-color: #054E5A;
+      background: #eef6f7;
+      box-shadow: 0 0 0 4px rgba(5,78,90,0.10);
+    }
+    .upload-zone-icon {
+      font-size: 36px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .upload-zone h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #054E5A;
+    }
+    .upload-zone p {
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: #A1A9B4;
+    }
+    .upload-browse-btn {
+      background: #054E5A;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .upload-browse-btn:hover { background: #0a6b7c; }
+    #fileInput { display: none; }
+
+    /* uploaded icons grid */
+    .uploaded-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .uploaded-card {
+      background: #fff;
+      border: 1px solid #e8eef0;
+      border-radius: 18px;
+      padding: 16px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      box-shadow: 0 2px 12px rgba(5,78,90,0.05);
+      transition: box-shadow 0.2s ease, transform 0.18s ease;
+      position: relative;
+    }
+    .uploaded-card:hover {
+      box-shadow: 0 10px 32px rgba(5,78,90,0.13);
+      transform: translateY(-3px);
+    }
+    .uploaded-preview {
+      width: 100%;
+      height: 96px;
+      border-radius: 12px;
+      background: linear-gradient(145deg,#f4f8f9,#edf3f5);
+      border: 1px solid #edf2f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .uploaded-preview svg {
+      width: 52px !important;
+      height: 52px !important;
+    }
+    .uploaded-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1a3a40;
+      margin-bottom: 4px;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .uploaded-sub {
+      font-size: 11px;
+      color: #A1A9B4;
+      margin-bottom: 10px;
+    }
+    .uploaded-actions {
+      display: flex;
+      flex-direction: row !important;
+      gap: 6px;
+    }
+    .uploaded-actions button {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      padding: 7px 14px !important;
+      font-size: 11.5px !important;
+      font-weight: 800 !important;
+      border-radius: 10px !important;
+    }
+    .uploaded-delete {
+      position: absolute;
+      top: 8px; right: 8px;
+      background: none;
+      border: none !important;
+      color: #ccc;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 6px !important;
+      line-height: 1;
+      border-radius: 6px !important;
+    }
+    .uploaded-delete:hover { color: #C03627; background: #fff0ee !important; }
+
+    /* color picker row inside upload section */
+    .upload-color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 4px;
+      flex-wrap: wrap;
+    }
+    .upload-color-row label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #054E5A;
+    }
+    .color-chip {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .color-chip:hover { transform: scale(1.15); }
+    .color-chip.active { border-color: #054E5A; box-shadow: 0 0 0 3px rgba(5,78,90,0.2); }
+    .color-chip[data-color="#FFFFFF"] { border-color: #d0dde0; }
+    .color-chip[data-color="#FFFFFF"].active { border-color: #054E5A; }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ── Top header: logo left, ICON HUB centered — OUTSIDE the hero box ── -->
+    <div class="page-header">
+      <div class="page-header-logo">
+        <svg version="1.1" id="Layer_1"
+             xmlns="http://www.w3.org/2000/svg"
+             xmlns:xlink="http://www.w3.org/1999/xlink"
+             viewBox="0 0 889.3 336.6"
+             style="display:block;height:56px;width:auto;transform:scale(1.35) translateX(-10px);transform-origin:left center;"
+             xml:space="preserve">
+          <style type="text/css">
+            .st0{fill:#FFFFFF;}
+            .st1{fill:#FFFFFF;}
+            .st2{fill:#E1B77E;}
+            .st3{fill:none;}
+          </style>
+
+    /* Hero card — glassmorphism feel */
+    .hero {
+      background: #ffffff !important;
+      border: none !important;
+      border-radius: 24px !important;
+      box-shadow: 0 4px 32px rgba(5,78,90,0.08), 0 1px 4px rgba(5,78,90,0.06) !important;
+      padding: 32px 36px 36px !important;
+    }
+
+    /* Search input */
+    input[type="text"] {
+      border: 1.5px solid #d0dde0 !important;
+      border-radius: 12px !important;
+      padding: 13px 16px !important;
+      font-size: 14px !important;
+      background: #f7fafb !important;
+      transition: all 0.2s ease !important;
+    }
+    input[type="text"]:focus {
+      background: #fff !important;
+      border-color: #054E5A !important;
+      box-shadow: 0 0 0 4px rgba(5,78,90,0.10) !important;
+    }
+
+    /* Select dropdown */
+    select {
+      border: 1.5px solid #d0dde0 !important;
+      border-radius: 12px !important;
+      padding: 13px 16px !important;
+      background-color: #f7fafb !important;
+    }
+    select:focus {
+      background-color: #fff !important;
+      border-color: #054E5A !important;
+    }
+
+    /* Search button */
+    .btn-primary {
+      border-radius: 12px !important;
+      box-shadow: 0 4px 14px rgba(5,78,90,0.22) !important;
+      letter-spacing: 0.04em !important;
+      font-size: 14px !important;
+      padding: 13px 28px !important;
+      transition: all 0.2s ease !important;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 8px 24px rgba(5,78,90,0.30) !important;
+      transform: translateY(-2px) !important;
+    }
+
+    /* Reset / SVG light buttons */
+    .btn-light {
+      border-radius: 12px !important;
+      border: 1.5px solid #d0dde0 !important;
+      background: #fff !important;
+      color: #054E5A !important;
+      font-weight: 700 !important;
+      transition: all 0.2s ease !important;
+    }
+    .btn-light:hover {
+      border-color: #054E5A !important;
+      background: #f0f7f8 !important;
+    }
+
+    /* Small reset button */
+    #resetBtn {
+      font-size: 11px !important;
+      padding: 6px 14px !important;
+      border-radius: 8px !important;
+      border: 1.5px solid #d0dde0 !important;
+      background: #fff !important;
+      color: #A1A9B4 !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.04em !important;
+      box-shadow: none !important;
+      align-self: center !important;
+    }
+    #resetBtn:hover {
+      border-color: #054E5A !important;
+      color: #054E5A !important;
+      background: #f0f7f8 !important;
+    }
+
+    /* Section title */
+    .section-title {
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.18em !important;
+      color: #A1A9B4 !important;
+      text-transform: uppercase !important;
+      margin: 32px 0 14px !important;
+    }
+
+    /* Icon cards */
+    .icon-card {
+      background: #ffffff !important;
+      border: 1px solid #e8eef0 !important;
+      border-radius: 18px !important;
+      box-shadow: 0 2px 12px rgba(5,78,90,0.05) !important;
+      padding: 18px 16px 14px !important;
+      transition: box-shadow 0.22s ease, transform 0.18s ease !important;
+    }
+    .icon-card:hover {
+      box-shadow: 0 10px 32px rgba(5,78,90,0.13) !important;
+      transform: translateY(-3px) !important;
+      border-color: #c2d8dc !important;
+    }
+
+    /* Icon preview box */
+    .icon-preview {
+      border-radius: 14px !important;
+      border: 1px solid #edf2f4 !important;
+      background: linear-gradient(145deg, #f4f8f9, #edf3f5) !important;
+      height: 96px !important;
+    }
+
+    /* Icon name */
+    .icon-name {
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      color: #1a3a40 !important;
+      letter-spacing: 0.01em !important;
+    }
+
+    /* Color dot next to Color: text */
+    .icon-sub {
+      font-size: 11px !important;
+      color: #A1A9B4 !important;
+    }
+
+    /* Card PNG/SVG buttons */
+    .card-actions button {
+      border-radius: 10px !important;
+      font-size: 11.5px !important;
+      padding: 7px 14px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.03em !important;
+    }
+
+    /* Brand palette swatches */
+    .palette-grid {
+      gap: 10px !important;
+    }
+    .swatch {
+      border-radius: 14px !important;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08) !important;
+      transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .swatch:hover {
+      transform: translateY(-3px) scale(1.03) !important;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.13) !important;
+    }
+
+    /* Footer */
+    .footer-note {
+      color: #b0bec5 !important;
+      font-size: 12px !important;
+      text-align: center !important;
+      margin-top: 48px !important;
+      letter-spacing: 0.03em !important;
+    }
+
+    /* ── Custom Icon Upload Zone ── */
+    .upload-section {
+      margin: 32px 0 8px;
+    }
+    .upload-zone {
+      border: 2.5px dashed #A1A9B4;
+      border-radius: 18px;
+      background: #f7fafb;
+      padding: 36px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+    }
+    .upload-zone.drag-over {
+      border-color: #054E5A;
+      background: #eef6f7;
+      box-shadow: 0 0 0 4px rgba(5,78,90,0.10);
+    }
+    .upload-zone-icon {
+      font-size: 36px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .upload-zone h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #054E5A;
+    }
+    .upload-zone p {
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: #A1A9B4;
+    }
+    .upload-browse-btn {
+      background: #054E5A;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .upload-browse-btn:hover { background: #0a6b7c; }
+    #fileInput { display: none; }
+
+    /* uploaded icons grid */
+    .uploaded-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .uploaded-card {
+      background: #fff;
+      border: 1px solid #e8eef0;
+      border-radius: 18px;
+      padding: 16px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      box-shadow: 0 2px 12px rgba(5,78,90,0.05);
+      transition: box-shadow 0.2s ease, transform 0.18s ease;
+      position: relative;
+    }
+    .uploaded-card:hover {
+      box-shadow: 0 10px 32px rgba(5,78,90,0.13);
+      transform: translateY(-3px);
+    }
+    .uploaded-preview {
+      width: 100%;
+      height: 96px;
+      border-radius: 12px;
+      background: linear-gradient(145deg,#f4f8f9,#edf3f5);
+      border: 1px solid #edf2f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .uploaded-preview svg {
+      width: 52px !important;
+      height: 52px !important;
+    }
+    .uploaded-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1a3a40;
+      margin-bottom: 4px;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .uploaded-sub {
+      font-size: 11px;
+      color: #A1A9B4;
+      margin-bottom: 10px;
+    }
+    .uploaded-actions {
+      display: flex;
+      flex-direction: row !important;
+      gap: 6px;
+    }
+    .uploaded-actions button {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      padding: 7px 14px !important;
+      font-size: 11.5px !important;
+      font-weight: 800 !important;
+      border-radius: 10px !important;
+    }
+    .uploaded-delete {
+      position: absolute;
+      top: 8px; right: 8px;
+      background: none;
+      border: none !important;
+      color: #ccc;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 6px !important;
+      line-height: 1;
+      border-radius: 6px !important;
+    }
+    .uploaded-delete:hover { color: #C03627; background: #fff0ee !important; }
+
+    /* color picker row inside upload section */
+    .upload-color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 4px;
+      flex-wrap: wrap;
+    }
+    .upload-color-row label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #054E5A;
+    }
+    .color-chip {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .color-chip:hover { transform: scale(1.15); }
+    .color-chip.active { border-color: #054E5A; box-shadow: 0 0 0 3px rgba(5,78,90,0.2); }
+    .color-chip[data-color="#FFFFFF"] { border-color: #d0dde0; }
+    .color-chip[data-color="#FFFFFF"].active { border-color: #054E5A; }
+
+  </style>
+          <g>
+          <g><g><g>
+            <path class="st0" d="M208,77.1l-32.5,86.1H189l7.6-20h39.8l7.5,20h13.5l-32.5-86.1H208z M201.1,131.1l15.4-40.9l15.3,40.9H201.1z"/>
+            <path class="st0" d="M278.2,82.6h-11.3V89c0,4.5-0.6,7.8-1.7,9.8c-1.1,2-3.5,3-7.2,3h-6.6v11.2h14.1v34.6c0,5.4,1.3,9.4,4,11.9c2.7,2.5,6.6,3.8,12,3.8H295v-10.8h-8.7c-3,0-5.1-0.6-6.3-1.7c-1.2-1.1-1.8-2.9-1.8-5.3v-32.5H295v-11.2h-16.8V82.6z"/>
+            <rect x="304" y="77.1" class="st0" width="12.6" height="86.1"/>
+            <path class="st0" d="M378.6,150.8c-0.8-0.8-1.2-2.3-1.2-4.4v-24c0-6.9-2.2-12.2-6.7-16.1c-4.5-3.9-10.6-5.8-18.4-5.8c-7.9,0-14.1,2-18.6,6c-4.5,4-7.1,9.3-7.6,15.9h11.6c0.6-3.6,2-6.4,4.3-8.4c2.3-2,5.5-3,9.8-3c4.2,0,7.5,1.1,9.8,3.1c2.3,2.1,3.5,5.2,3.5,9.4v3h-17.5c-7.4,0-13.1,1.7-17.2,5.1c-4.1,3.4-6.2,8.1-6.2,13.9c0,3.9,0.9,7.2,2.7,10c1.8,2.8,4.3,5,7.6,6.6c3.3,1.5,7.1,2.3,11.4,2.3c4.7,0,8.8-0.8,12.1-2.3c3.4-1.5,6.1-3.9,8.2-6.9c1.1,2.7,2.9,4.6,5.4,6c2.5,1.3,5.5,2,9.1,2h3.6V152h-1.5C380.8,152,379.4,151.6,378.6,150.8z M360.4,149.5c-3.2,3-7.3,4.4-12.5,4.4c-3.7,0-6.5-0.7-8.5-2.2c-2-1.5-3-3.7-3-6.5c0-2.7,1-4.9,2.9-6.4c1.9-1.5,4.8-2.2,8.7-2.2h17.2v1.3C365.2,142.7,363.6,146.6,360.4,149.5z"/>
+            <path class="st0" d="M437.3,133.4c-2.8-3-6.8-4.8-12.1-5.5l-14.6-2.1c-2.6-0.4-4.5-1.2-5.9-2.4c-1.4-1.2-2.1-2.7-2.1-4.7c0-2.5,1.1-4.4,3.2-5.8c2.1-1.4,5-2.1,8.5-2.1c3.9,0,7,0.8,9.3,2.5c2.2,1.7,3.7,4,4.5,7h11.7c-0.9-5.9-3.4-10.7-7.5-14.5c-4.2-3.7-10-5.6-17.5-5.6c-7.5,0-13.4,1.7-17.9,5.2c-4.5,3.5-6.7,8.1-6.7,13.8c0,4.7,1.5,8.5,4.6,11.5c3.1,3,7.6,4.9,13.6,5.7l12.2,1.7c2.8,0.4,4.9,1.2,6.4,2.3c1.4,1.1,2.1,2.7,2.1,4.8c0,2.7-1.1,4.7-3.4,6.2c-2.3,1.5-5.5,2.2-9.6,2.2c-4.7,0-8.4-1-11.1-2.9c-2.7-1.9-4.4-4.6-5.2-8.2H388c0.9,7,3.7,12.4,8.5,16.1c4.8,3.7,11.2,5.5,19.1,5.5c8.5,0,14.9-1.7,19.3-5.2c4.4-3.5,6.6-8.2,6.6-14.3C441.5,140.2,440.1,136.4,437.3,133.4z"/>
+          </g>
+            <path class="st0" d="M489.3,158.8c-6.3-3.8-11.3-9.1-14.9-15.8c-3.6-6.7-5.4-14.3-5.4-22.8c0-8.6,1.8-16.2,5.4-22.9c3.6-6.7,8.6-12,14.9-15.7c6.3-3.8,13.5-5.7,21.6-5.7c6.5,0,12.4,1.2,17.8,3.7c5.4,2.5,9.8,6,13.3,10.6c3.5,4.6,5.8,9.9,6.9,16h-13.5c-1.4-5.7-4.2-10.2-8.6-13.4c-4.4-3.2-9.7-4.8-16.1-4.8c-5.7,0-10.6,1.3-15,4c-4.3,2.7-7.7,6.4-10.1,11.3c-2.4,4.9-3.6,10.5-3.6,16.8c0,6.4,1.2,12.1,3.6,17c2.4,4.9,5.8,8.7,10.1,11.4c4.3,2.7,9.3,4,15,4c6.4,0,11.8-1.6,16.3-4.9c4.4-3.3,7.3-7.7,8.5-13.4H549c-1.1,6-3.4,11.3-7,15.9c-3.6,4.6-8,8.1-13.4,10.7c-5.4,2.5-11.3,3.8-17.7,3.8C502.8,164.5,495.6,162.6,489.3,158.8z"/>
+            <path class="st0" d="M569,160.4c-4.7-2.7-8.3-6.5-11-11.4c-2.7-4.8-4-10.3-4-16.5c0-6.2,1.3-11.7,4-16.5c2.7-4.8,6.3-8.6,11-11.4c4.7-2.7,10-4.1,16-4.1c6,0,11.3,1.4,16,4.1c4.7,2.7,8.3,6.5,11,11.4c2.7,4.8,4,10.3,4,16.5c0,6.2-1.3,11.7-4,16.5c-2.7,4.8-6.3,8.6-11,11.4c-4.7,2.7-10,4.1-16,4.1C579,164.5,573.7,163.1,569,160.4z M598.2,147.8c3.3-3.8,4.9-8.9,4.9-15.4c0-6.4-1.7-11.5-4.9-15.4c-3.3-3.8-7.7-5.7-13.2-5.7c-5.5,0-9.9,1.9-13.2,5.7c-3.3,3.8-4.9,8.9-4.9,15.4c0,6.4,1.6,11.5,4.9,15.4c3.3,3.8,7.7,5.7,13.2,5.7C590.5,153.6,594.9,151.7,598.2,147.8z"/>
+            <path class="st0" d="M622.9,101.8h12.3v7.8c2.4-3,5.2-5.3,8.5-6.8c3.3-1.5,7-2.3,11-2.3c5.5,0,10.3,1.3,14.6,4c4.2,2.7,7.6,6.5,10,11.4c2.4,4.9,3.6,10.4,3.6,16.6c0,6.2-1.2,11.7-3.6,16.6c-2.4,4.9-5.7,8.7-10,11.4c-4.2,2.7-9.1,4-14.6,4c-3.9,0-7.4-0.6-10.7-1.9c-3.3-1.2-6.1-3.1-8.5-5.5v30.5h-12.6V101.8z M665.5,148c3-3.7,4.6-8.9,4.6-15.5c0-6.6-1.5-11.8-4.6-15.5c-3-3.7-7.2-5.6-12.5-5.6c-5.5,0-9.8,1.9-12.9,5.6c-3.1,3.7-4.6,8.9-4.6,15.5c0,6.6,1.5,11.8,4.6,15.5c3.1,3.7,7.4,5.6,12.9,5.6C658.3,153.6,662.5,151.7,665.5,148z"/>
+            <path class="st0" d="M702.6,160.5c-4.5-2.7-8.1-6.4-10.5-11.2c-2.5-4.8-3.7-10.4-3.7-16.8c0-6.3,1.3-11.9,3.8-16.8c2.5-4.8,6.1-8.6,10.7-11.2c4.6-2.7,9.8-4,15.6-4c7.7,0,14.1,2,19.1,5.9c5,3.9,8.1,9.5,9.2,16.6h-12.2c-1.1-3.8-3-6.6-5.8-8.6c-2.7-2-6.1-3-10-3c-5.5,0-9.8,1.8-13,5.5c-3.2,3.7-4.8,8.9-4.8,15.5c0,6.7,1.6,11.9,4.8,15.5c3.2,3.7,7.4,5.5,12.7,5.5c4.1,0,7.5-1,10.3-3c2.7-2,4.7-4.8,5.8-8.6h12.2c-1.3,7.2-4.5,12.7-9.6,16.6c-5.1,3.9-11.4,5.8-18.9,5.8C712.3,164.5,707.1,163.2,702.6,160.5z"/>
+            <path class="st0" d="M766.3,160.4c-4.7-2.7-8.3-6.5-11-11.4c-2.7-4.8-4-10.3-4-16.5c0-6.2,1.3-11.7,4-16.5c2.7-4.8,6.3-8.6,11-11.4c4.7-2.7,10-4.1,16-4.1c6,0,11.3,1.4,16,4.1c4.7,2.7,8.3,6.5,11,11.4c2.7,4.8,4,10.3,4,16.5c0,6.2-1.3,11.7-4,16.5c-2.7,4.8-6.3,8.6-11,11.4c-4.7,2.7-10,4.1-16,4.1C776.3,164.5,770.9,163.1,766.3,160.4z M795.4,147.8c3.3-3.8,4.9-8.9,4.9-15.4c0-6.4-1.7-11.5-4.9-15.4c-3.3-3.8-7.7-5.7-13.2-5.7c-5.5,0-9.9,1.9-13.2,5.7c-3.3,3.8-4.9,8.9-4.9,15.4c0,6.4,1.6,11.5,4.9,15.4c3.3,3.8,7.7,5.7,13.2,5.7C787.8,153.6,792.1,151.7,795.4,147.8z"/>
+          </g>
+          <g>
+            <path class="st1" d="M99.5,253.7c-7.6-4.6-13.4-11-17.4-19.2c-4-8.2-6-17.4-6-27.7c0-10.8,2.2-20.3,6.6-28.7c4.4-8.4,10.6-14.9,18.5-19.6c7.9-4.7,16.9-7,27-7c11.2,0,20.9,2.9,29,8.5c8.2,5.7,13.9,13.8,17.3,24.4h-17.3c-2.5-5.7-6.2-10.1-11.1-13.1c-4.9-3.1-10.9-4.6-17.9-4.6c-7.2,0-13.5,1.6-18.9,4.8c-5.4,3.2-9.5,7.9-12.4,13.9c-2.9,6-4.4,13-4.4,21c0,7.7,1.5,14.6,4.4,20.5c2.9,5.9,7,10.5,12.3,13.8c5.3,3.3,11.3,4.9,18.1,4.9c6.3,0,12-1.3,16.9-4c4.9-2.6,8.7-5.9,11.3-9.9c2.6-4,4-7.8,4-11.5v-17.7h15.8v57.1h-15.2V245c-2.6,3.4-5.6,6.3-9,8.6c-3.4,2.3-7.2,4.1-11.4,5.2c-4.1,1.2-8.6,1.8-13.5,1.8C115.9,260.6,107.1,258.3,99.5,253.7z"/>
+            <path class="st1" d="M188.6,182.4h15.5v10.3c3-3.5,6.3-6.2,10-8.1c3.7-1.8,8-2.7,13.1-2.7h2.9v15h-6c-6.3,0-11.2,1.8-14.6,5.4c-3.4,3.6-5.1,8.6-5.1,15.1v42.1h-15.8V182.4z"/>
+            <path class="st1" d="M249.5,256c-5.9-3.4-10.5-8.2-13.8-14.3c-3.3-6.1-5-13-5-20.7s1.7-14.6,5-20.7c3.3-6.1,7.9-10.8,13.8-14.3c5.9-3.4,12.6-5.2,20.1-5.2c7.5,0,14.2,1.7,20.1,5.2c5.9,3.4,10.5,8.2,13.8,14.3c3.3,6.1,5,13,5,20.7s-1.7,14.7-5,20.7c-3.3,6.1-7.9,10.8-13.8,14.3c-5.9,3.4-12.6,5.2-20.1,5.2C262,261.1,255.3,259.4,249.5,256z M286.1,240.2c4.1-4.8,6.2-11.2,6.2-19.3s-2.1-14.5-6.2-19.3c-4.1-4.8-9.7-7.2-16.5-7.2c-6.9,0-12.4,2.4-16.5,7.2c-4.1,4.8-6.2,11.2-6.2,19.3s2.1,14.5,6.2,19.3c4.1,4.8,9.6,7.2,16.5,7.2C276.4,247.4,282,245,286.1,240.2z"/>
+            <path class="st1" d="M324.2,252.9c-5.2-5.5-7.7-13-7.7-22.4v-48.1h15.8v45.8c0,5.8,1.6,10.5,4.7,14c3.1,3.5,7.3,5.2,12.4,5.2c5.8,0,10.4-1.9,13.9-5.8c3.4-3.9,5.2-9,5.2-15.5v-43.7h15.8v77.1h-15.5v-8.7c-3,3.4-6.5,6-10.3,7.7c-3.9,1.7-8.3,2.6-13.2,2.6C336.4,261.1,329.4,258.4,324.2,252.9z"/>
+            <path class="st1" d="M397.1,182.4h15.5v9.8c3-3.8,6.6-6.6,10.7-8.5c4.1-1.9,8.7-2.9,13.8-2.9c6.9,0,13,1.7,18.3,5.1c5.3,3.4,9.5,8.1,12.5,14.3c3,6.1,4.5,13.1,4.5,20.8s-1.5,14.7-4.5,20.8c-3,6.1-7.2,10.9-12.5,14.3c-5.3,3.4-11.4,5.1-18.3,5.1c-4.8,0-9.3-0.8-13.5-2.3c-4.1-1.6-7.7-3.8-10.7-6.9v38.2h-15.8V182.4z M450.6,240.4c3.8-4.7,5.7-11.2,5.7-19.4c0-8.3-1.9-14.8-5.7-19.4c-3.8-4.7-9.1-7-15.7-7c-6.9,0-12.3,2.3-16.1,7c-3.9,4.7-5.8,11.2-5.8,19.4c0,8.3,1.9,14.8,5.8,19.4c3.9,4.7,9.2,7,16.1,7C441.5,247.4,446.8,245.1,450.6,240.4z"/>
+          </g>
+          <rect x="131.3" y="202.4" class="st2" width="18.7" height="18.7"/>
+          </g>
+        </svg>
+        </div>
+
+        <!-- Centered ICON HUB title -->
+        <div class="page-header-title">
+          <span class="icon-hub-label">ICON HUB</span>
+          <span class="icon-hub-sub"></span>
+        </div>
+
+        <!-- Right side: How to Use button -->
+        <button class="how-to-btn" onclick="document.getElementById('howToModal').classList.add('open')">&#9432; How to Use</button>
+      </div>
+
+      <!-- How to Use Modal -->
+      <div class="modal-overlay" id="howToModal" onclick="if(event.target===this)this.classList.remove('open')">
+        <div class="modal-box">
+          <button class="modal-close" onclick="document.getElementById('howToModal').classList.remove('open')">&#x2715;</button>
+          <h3>How to Use Icon Hub</h3>
+          <div class="how-to-step">
+            <div class="step-num">1</div>
+            <div class="step-text"><strong>Search for icons</strong><span>Type any keyword — e.g. <em>home, user, mail, settings, arrow</em> — in the search bar and press Search or hit Enter.</span></div>
+          </div>
+          <div class="how-to-step">
+            <div class="step-num">2</div>
+            <div class="step-text"><strong>Pick a brand color</strong><span>Use the color dropdown to select an Atlas Copco approved color. All icons update instantly to match.</span></div>
+          </div>
+          <div class="how-to-step">
+            <div class="step-num">3</div>
+            <div class="step-text"><strong>Download a single icon</strong><span>Click PNG on any icon card for a 512px raster file, or SVG for a fully scalable vector.</span></div>
+          </div>
+          <div class="how-to-step">
+            <div class="step-num">4</div>
+            <div class="step-text"><strong>Batch download</strong><span>Click Download All PNG to grab every currently visible icon in one go — great for bulk exports.</span></div>
+          </div>
+          <div class="how-to-step">
+            <div class="step-num">5</div>
+            <div class="step-text"><strong>Recolor your own icon</strong><span>Take a screenshot of any icon (Win+Shift+S or Cmd+Shift+4), save it, then drag it into the "Upload your own icons" box below. Pick a color swatch and download the recolored result.</span></div>
+          </div>
+        </div>
+      </div>
+
+    <div class="page-inner" style="padding-top:36px;">
+    <section class="hero">
+      <div class="controls">
+        <div class="field">
+          <label class="label" for="searchInput">Search icons</label>
+          <div class="search-wrap">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search icons like home, user, mail, settings"
+            />
+            <button class="btn-primary" id="searchBtn">Search</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="colorSelect">Select brand color</label>
+          <select id="colorSelect">
+            <option value="#054E5A">Atlas Copco teal - #054E5A</option>
+            <option value="#A1A9B4">Atlas Copco gray - #A1A9B4</option>
+            <option value="#E1B77E">Atlas Copco gold - #E1B77E</option>
+            <option value="#123F6D">Accent blue - #123F6D</option>
+            <option value="#5D7875">Accent green - #5D7875</option>
+            <option value="#CED9D7">Accent light green - #CED9D7</option>
+            <option value="#F68363">Soft peach - #F68363</option>
+            <option value="#C03627">Brick red - #C03627</option>
+            <option value="#9E1F63">Grape purple - #9E1F63</option>
+            <option value="#4C9F70">Grass green - #4C9F70</option>
+            <option value="#ADD9F4">Sky blue - #ADD9F4</option>
+            <option value="#EEB500">Vibrant yellow - #EEB500</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label">&nbsp;</label>
+          <button class="btn-secondary" id="downloadAllBtn">Download All PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Custom Icon Upload Zone ── -->
+    <div class="upload-section">
+      <h2 class="section-title" style="margin-top:28px;">Upload your own icons</h2>
+
+      <div class="upload-zone" id="uploadZone">
+        <span class="upload-zone-icon">🎨</span>
+        <h3>Drag & drop SVG or PNG icons here</h3>
+        <p>Drop files, paste SVG code, or browse from your computer — then recolor instantly in Atlas Copco brand colors</p>
+        <label class="upload-browse-btn" for="fileInput" onclick="event.stopPropagation()">Browse files</label>
+      </div>
+      <input type="file" id="fileInput" accept=".svg,.png,image/svg+xml,image/png" multiple style="display:none;" />
+
+      <!-- Paste SVG code box -->
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:flex-start;">
+        <textarea id="svgPasteBox" placeholder="Or paste SVG code here… e.g. &lt;svg xmlns=...&gt;&lt;/svg&gt;"
+          style="flex:1;height:72px;border:1.5px solid #d0dde0;border-radius:12px;padding:10px 14px;font-size:12px;font-family:monospace;resize:vertical;background:#f7fafb;color:#1a3a40;outline:none;"></textarea>
+        <button onclick="handlePastedSVG()" class="upload-browse-btn" style="margin-top:0;height:72px;padding:0 20px;">Apply</button>
+      </div>
+
+      <!-- Color chips for uploaded icons -->
+      <div class="upload-color-row">
+        <label>Recolor to:</label>
+        <div class="color-chip active" data-color="#054E5A" style="background:#054E5A;" title="Atlas Copco Teal" onclick="setUploadColor('#054E5A',this)"></div>
+        <div class="color-chip" data-color="#A1A9B4" style="background:#A1A9B4;" title="Atlas Copco Gray" onclick="setUploadColor('#A1A9B4',this)"></div>
+        <div class="color-chip" data-color="#E1B77E" style="background:#E1B77E;" title="Atlas Copco Gold" onclick="setUploadColor('#E1B77E',this)"></div>
+        <div class="color-chip" data-color="#FFFFFF" style="background:#FFFFFF;" title="White" onclick="setUploadColor('#FFFFFF',this)"></div>
+        <div class="color-chip" data-color="#123F6D" style="background:#123F6D;" title="Accent Blue" onclick="setUploadColor('#123F6D',this)"></div>
+        <div class="color-chip" data-color="#5D7875" style="background:#5D7875;" title="Accent Green" onclick="setUploadColor('#5D7875',this)"></div>
+        <div class="color-chip" data-color="#C03627" style="background:#C03627;" title="Brick Red" onclick="setUploadColor('#C03627',this)"></div>
+        <div class="color-chip" data-color="#EEB500" style="background:#EEB500;" title="Vibrant Yellow" onclick="setUploadColor('#EEB500',this)"></div>
+        <div class="color-chip" data-color="#4C9F70" style="background:#4C9F70;" title="Grass Green" onclick="setUploadColor('#4C9F70',this)"></div>
+        <div class="color-chip" data-color="#9E1F63" style="background:#9E1F63;" title="Grape Purple" onclick="setUploadColor('#9E1F63',this)"></div>
+      </div>
+
+      <!-- Uploaded icons output grid -->
+      <div class="uploaded-grid" id="uploadedGrid"></div>
+    </div>
+
+    <h2 class="section-title">Brand palette</h2>
+    <div class="legend">
+      <div class="swatch" style="background:#054E5A;">
+        <strong>Atlas Copco teal</strong>
+        <span>#054E5A</span>
+      </div>
+      <div class="swatch light" style="background:#FFFFFF;">
+        <strong>White</strong>
+        <span>#FFFFFF</span>
+      </div>
+      <div class="swatch" style="background:#A1A9B4; color:#1e2c33;">
+        <strong>Atlas Copco gray</strong>
+        <span>#A1A9B4</span>
+      </div>
+      <div class="swatch" style="background:#E1B77E; color:#2d2415;">
+        <strong>Atlas Copco gold</strong>
+        <span>#E1B77E</span>
+      </div>
+      <div class="swatch" style="background:#123F6D;">
+        <strong>Accent blue</strong>
+        <span>#123F6D</span>
+      </div>
+      <div class="swatch" style="background:#5D7875;">
+        <strong>Accent green</strong>
+        <span>#5D7875</span>
+      </div>
+      <div class="swatch light" style="background:#CED9D7;">
+        <strong>Accent light green</strong>
+        <span>#CED9D7</span>
+      </div>
+      <div class="swatch" style="background:#F68363; color:#2d241f;">
+        <strong>Soft peach</strong>
+        <span>#F68363</span>
+      </div>
+      <div class="swatch" style="background:#C03627;">
+        <strong>Brick red</strong>
+        <span>#C03627</span>
+      </div>
+      <div class="swatch" style="background:#9E1F63;">
+        <strong>Grape purple</strong>
+        <span>#9E1F63</span>
+      </div>
+      <div class="swatch" style="background:#4C9F70;">
+        <strong>Grass green</strong>
+        <span>#4C9F70</span>
+      </div>
+      <div class="swatch" style="background:#ADD9F4; color:#14304b;">
+        <strong>Sky blue</strong>
+        <span>#ADD9F4</span>
+      </div>
+      <div class="swatch" style="background:#EEB500; color:#302400;">
+        <strong>Vibrant yellow</strong>
+        <span>#EEB500</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="results-meta" id="resultsMeta">Showing 0 icons</div>
+      <button class="btn-light" id="resetBtn">Reset</button>
+    </div>
+
+    <h2 class="section-title">Branded icon results</h2>
+    <div id="iconGrid" class="icon-grid"></div>
+    <div id="emptyState" class="empty-state" style="display:none;">
+      No icons found for this search. Try terms like home, user, settings, mail, search, bell, chart, phone, location, lock.
+    </div>
+
+    <p class="footer-note">
+      All icons are rendered using the selected Atlas Copco Group approved color only. PNG export is generated directly in the browser.
+    </p>
+  </div><!-- /page-inner -->
+  </div><!-- /page -->
+
+  <script>
+    /* ── 1. BUILT-IN icon library (always available offline) ── */
+    const iconLibrary = [
+      { name:"home",        keywords:["home","house","building","main","start"],      viewBox:"0 0 24 24", path:"M3 10.5L12 3l9 7.5v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" },
+      { name:"user",        keywords:["user","person","profile","account","people"],   viewBox:"0 0 24 24", path:"M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4zm0 2.1c-4.2 0-7.8 2.4-9 5.9-.2.6.3 1.2 1 1.2h16c.7 0 1.2-.6 1-1.2-1.2-3.5-4.8-5.9-9-5.9z" },
+      { name:"settings",    keywords:["settings","gear","cog","tools","preferences"],  viewBox:"0 0 24 24", path:"M19.4 13a7.7 7.7 0 0 0 .1-1 7.7 7.7 0 0 0-.1-1l2.1-1.6a.5.5 0 0 0 .1-.7l-2-3.4a.5.5 0 0 0-.7-.2l-2.5 1a7.3 7.3 0 0 0-1.7-1l-.4-2.7a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.7a7.3 7.3 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.7.2l-2 3.4a.5.5 0 0 0 .1.7L4.6 11a7.7 7.7 0 0 0-.1 1 7.7 7.7 0 0 0 .1 1l-2.1 1.6a.5.5 0 0 0-.1.7l2 3.4a.5.5 0 0 0 .7.2l2.5-1a7.3 7.3 0 0 0 1.7 1l.4 2.7a.5.5 0 0 0 .5.4h4a.5.5 0 0 0 .5-.4l.4-2.7a7.3 7.3 0 0 0 1.7-1l2.5 1a.5.5 0 0 0 .7-.2l2-3.4a.5.5 0 0 0-.1-.7zm-7.4 2.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4z" },
+      { name:"search",      keywords:["search","magnify","find","lookup"],             viewBox:"0 0 24 24", path:"M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zm6.8 10.4 3.7 3.7-1.4 1.4-3.7-3.7z" },
+      { name:"mail",        keywords:["mail","email","message","envelope"],            viewBox:"0 0 24 24", path:"M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zm1.8.5L12 12.2 19.2 7H4.8zm14.2 10V9.1l-6.4 4.6a1 1 0 0 1-1.2 0L5 9.1V17z" },
+      { name:"bell",        keywords:["bell","notification","alert","alarm"],          viewBox:"0 0 24 24", path:"M12 22a2.6 2.6 0 0 0 2.4-1.7H9.6A2.6 2.6 0 0 0 12 22zm7-4H5a1 1 0 0 1-.8-1.6L6 14V10a6 6 0 1 1 12 0v4l1.8 2.4A1 1 0 0 1 19 18z" },
+      { name:"phone",       keywords:["phone","call","mobile","contact"],              viewBox:"0 0 24 24", path:"M6.6 3h3.1c.5 0 .9.3 1 .8l.7 3.1c.1.4 0 .8-.3 1.1l-1.8 1.8a16.6 16.6 0 0 0 4.9 4.9l1.8-1.8c.3-.3.7-.4 1.1-.3l3.1.7c.5.1.8.5.8 1v3.1c0 .6-.5 1.1-1.1 1.1A17.9 17.9 0 0 1 5.5 4.1C5.5 3.5 6 3 6.6 3z" },
+      { name:"location",    keywords:["location","pin","map","marker","place"],        viewBox:"0 0 24 24", path:"M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" },
+      { name:"lock",        keywords:["lock","security","password","secure","privacy"],viewBox:"0 0 24 24", path:"M7 10V7.8A5 5 0 0 1 17 7.8V10h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zm2 0h6V7.8a3 3 0 0 0-6 0z" },
+      { name:"chart",       keywords:["chart","graph","analytics","report","stats"],   viewBox:"0 0 24 24", path:"M4 19h16v2H2V3h2zm3-2H5v-6h2zm6 0h-2V7h2zm6 0h-2v-9h2z" },
+      { name:"download",    keywords:["download","arrow","save","export"],             viewBox:"0 0 24 24", path:"M11 3h2v9.2l2.8-2.8 1.4 1.4-5.2 5.2-5.2-5.2 1.4-1.4 2.8 2.8zM5 19h14v2H5z" },
+      { name:"calendar",    keywords:["calendar","date","schedule","event"],           viewBox:"0 0 24 24", path:"M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm12 8H5v9h14z" },
+      /* ── Extra built-in icons ── */
+      { name:"heart",       keywords:["heart","like","love","favorite","health"],      viewBox:"0 0 24 24", path:"M12 21.2C5.4 16.7 2 13 2 9a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3.4 7.7-10 12.2z" },
+      { name:"star",        keywords:["star","rating","favorite","award"],             viewBox:"0 0 24 24", path:"M12 2l3.1 6.3L22 9.3l-5 4.9 1.2 6.8L12 17.8l-6.2 3.2L7 14.2 2 9.3l6.9-1z" },
+      { name:"edit",        keywords:["edit","pencil","write","modify","update"],      viewBox:"0 0 24 24", path:"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" },
+      { name:"trash",       keywords:["trash","delete","remove","bin","discard"],      viewBox:"0 0 24 24", path:"M9 3h6l1 1h4v2H4V4h4zm-1 5h8l-.8 12H8.8L8 8zm2 2v8h1v-8zm3 0v8h1v-8z" },
+      { name:"share",       keywords:["share","upload","send","distribute"],           viewBox:"0 0 24 24", path:"M18 16c-.8 0-1.5.3-2 .8l-7.1-4.1c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8a3 3 0 0 0 0-6 3 3 0 0 0-3 3c0 .2 0 .5.1.7L8 9.8A3 3 0 0 0 6 9a3 3 0 0 0 0 6c.8 0 1.5-.3 2-.8l7.1 4.1c-.1.2-.1.4-.1.7a3 3 0 0 0 6 0 3 3 0 0 0-3-3z" },
+      { name:"wifi",        keywords:["wifi","wireless","network","internet","signal"], viewBox:"0 0 24 24", path:"M1 9l2 2a13 13 0 0 1 18 0l2-2A16 16 0 0 0 1 9zm4 4 2 2a7 7 0 0 1 10 0l2-2A10 10 0 0 0 5 13zm5 5 2 2 2-2a3 3 0 0 0-4 0z" },
+      { name:"camera",      keywords:["camera","photo","picture","image","capture"],   viewBox:"0 0 24 24", path:"M9 3l-1.83 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" },
+      { name:"cloud",       keywords:["cloud","storage","upload","sync","server"],     viewBox:"0 0 24 24", path:"M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" },
+      { name:"tag",         keywords:["tag","label","badge","category","price"],       viewBox:"0 0 24 24", path:"M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9A2 2 0 0 0 13 22a2 2 0 0 0 1.41-.59l7-7A2 2 0 0 0 22 13a2 2 0 0 0-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z" },
+      { name:"filter",      keywords:["filter","funnel","sort","refine"],              viewBox:"0 0 24 24", path:"M4.25 5.61C6.27 8.2 10 13 10 13v6c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-6s3.72-4.8 5.74-7.39A1 1 0 0 0 18.95 4H5.04a1 1 0 0 0-.79 1.61z" },
+      { name:"copy",        keywords:["copy","duplicate","clone","paste"],             viewBox:"0 0 24 24", path:"M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z" },
+      { name:"link",        keywords:["link","url","chain","connect","hyperlink"],     viewBox:"0 0 24 24", path:"M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 0-10z" },
+      { name:"refresh",     keywords:["refresh","reload","sync","update","retry"],     viewBox:"0 0 24 24", path:"M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 8 8h-2a6 6 0 1 1-1.76-4.24l-2.99 2.99H22V4l-4.35 2.35z" },
+      { name:"info",        keywords:["info","information","help","about","details"],  viewBox:"0 0 24 24", path:"M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" },
+      { name:"warning",     keywords:["warning","alert","caution","danger","error"],   viewBox:"0 0 24 24", path:"M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" },
+      { name:"check",       keywords:["check","tick","done","success","complete"],     viewBox:"0 0 24 24", path:"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" },
+      { name:"close",       keywords:["close","x","cancel","remove","exit"],          viewBox:"0 0 24 24", path:"M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" },
+      { name:"plus",        keywords:["plus","add","new","create","insert"],          viewBox:"0 0 24 24", path:"M19 13H13v6h-2v-6H5v-2h6V5h2v6h6z" },
+      { name:"minus",       keywords:["minus","subtract","remove","decrease"],        viewBox:"0 0 24 24", path:"M19 13H5v-2h14z" },
+      { name:"arrow-right", keywords:["arrow","right","next","forward","navigate"],   viewBox:"0 0 24 24", path:"M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" },
+      { name:"arrow-up",    keywords:["arrow","up","upload","top","scroll"],          viewBox:"0 0 24 24", path:"M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8z" },
+      { name:"menu",        keywords:["menu","hamburger","nav","navigation","list"],  viewBox:"0 0 24 24", path:"M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" },
+      { name:"grid",        keywords:["grid","layout","tiles","dashboard","view"],    viewBox:"0 0 24 24", path:"M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z" },
+      { name:"layers",      keywords:["layers","stack","pages","depth","group"],      viewBox:"0 0 24 24", path:"M11.99 19.31l-7-3.5L3 17l9 4.5 9-4.5-1.99-1.19zM3 12l1.99 1.19 7 3.5 7-3.5L21 12l-9-4.5zm9-8.5L3 8l9 4.5 9-4.5-9-4.5z" },
+      { name:"folder",      keywords:["folder","directory","files","storage","docs"], viewBox:"0 0 24 24", path:"M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z" },
+      { name:"upload",      keywords:["upload","send","cloud","transfer","share"],    viewBox:"0 0 24 24", path:"M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z" },
+      { name:"print",       keywords:["print","printer","document","paper","output"], viewBox:"0 0 24 24", path:"M19 8H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3zm-3 11H8v-5h8v5zm3-7a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm-1-9H6v4h12V3z" },
+      { name:"flag",        keywords:["flag","report","mark","country","signal"],     viewBox:"0 0 24 24", path:"M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z" },
+      { name:"bookmark",    keywords:["bookmark","save","shortcut","favorite"],       viewBox:"0 0 24 24", path:"M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z" },
+      { name:"eye",         keywords:["eye","view","visible","preview","watch"],      viewBox:"0 0 24 24", path:"M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" },
+      { name:"clock",       keywords:["clock","time","watch","schedule","timer"],     viewBox:"0 0 24 24", path:"M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm.5 11H11V7h2v5.5l3.5 2.1-.9 1.5-3.1-2.1z" },
+      { name:"map",         keywords:["map","geography","directions","route","gps"],  viewBox:"0 0 24 24", path:"M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9a.5.5 0 0 0-.36.48V20.5a.5.5 0 0 0 .5.5l.16-.03L9 18.9l6 2.1 5.64-1.9a.5.5 0 0 0 .36-.48V3.5a.5.5 0 0 0-.5-.5zM15 19l-6-2.11V5l6 2.11V19z" },
+      { name:"support",     keywords:["support","help","headset","customer","service"],viewBox:"0 0 24 24", path:"M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 11.9 13 12.5 13 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" },
+
+      /* ── ENGINEERING & MECHANICAL ── */
+      { name:"wrench",        keywords:["wrench","tool","repair","mechanical","maintenance","spanner"],   viewBox:"0 0 24 24", path:"M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z" },
+      { name:"bolt",          keywords:["bolt","screw","fastener","nut","mechanical","hardware"],        viewBox:"0 0 24 24", path:"M19 3H5a1 1 0 0 0-1 1v3l8 5 8-5V4a1 1 0 0 0-1-1zM4 10v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10l-8 5-8-5z" },
+      { name:"gear",          keywords:["gear","cog","machine","mechanical","industrial","engine"],      viewBox:"0 0 24 24", path:"M12 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm7.94-2.06A7.7 7.7 0 0 0 20 12a7.7 7.7 0 0 0-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.6-.22l-2.39.96a7.44 7.44 0 0 0-1.62-.94l-.36-2.54A.484.484 0 0 0 14.64 3h-3.84a.484.484 0 0 0-.48.42l-.36 2.54a7.44 7.44 0 0 0-1.62.94l-2.39-.96a.477.477 0 0 0-.6.22L3.43 9.48a.477.477 0 0 0 .12.61l2.03 1.58A7.9 7.9 0 0 0 5.5 12a7.9 7.9 0 0 0 .08.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.6.22l2.39-.96c.5.36 1.05.67 1.62.94l.36 2.54c.06.28.29.48.48.48h3.84c.28 0 .48-.2.48-.48l.36-2.54a7.44 7.44 0 0 0 1.62-.94l2.39.96c.23.08.48 0 .6-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58z" },
+      { name:"pump",          keywords:["pump","compressor","pressure","hydraulic","fluid","mechanical"],viewBox:"0 0 24 24", path:"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" },
+      { name:"valve",         keywords:["valve","pipe","flow","control","pressure","pneumatic"],        viewBox:"0 0 24 24", path:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" },
+      { name:"piston",        keywords:["piston","engine","cylinder","compressor","power","stroke"],    viewBox:"0 0 24 24", path:"M4 4h16v4H4zm2 4h2v12H6zm8 0h2v12h-2zM4 10h16v2H4z" },
+      { name:"motor",         keywords:["motor","electric","power","drive","torque","industrial"],      viewBox:"0 0 24 24", path:"M13 2.05V4h2v2h-2v1h2v2h-2v1.05A8 8 0 0 1 20 18H4a8 8 0 0 1 7-7.95V10H9V8h2V7H9V5h2V4h2V2.05A10 10 0 0 0 2 12h20A10 10 0 0 0 13 2.05z" },
+      { name:"conveyor",      keywords:["conveyor","belt","transport","production","assembly","line"],  viewBox:"0 0 24 24", path:"M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM7 17a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm10 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" },
+      { name:"drill",         keywords:["drill","bore","machine","manufacturing","precision","tool"],   viewBox:"0 0 24 24", path:"M19 3l-6 6-2-2-1 1 3 3 7-7-1-1zM3 17l4-4 2 2-4 4H3v-2zm3-3l7-7 2 2-7 7-2-2z" },
+      { name:"lathe",         keywords:["lathe","turning","machining","cnc","manufacturing","tool"],   viewBox:"0 0 24 24", path:"M3 3h18v4H3zm0 7h12v4H3zm0 7h8v4H3z" },
+      { name:"pipeline",      keywords:["pipeline","pipe","tube","duct","flow","fluid","network"],     viewBox:"0 0 24 24", path:"M17 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2m8 0V2H7v2m10 0H7" },
+      { name:"pressure",      keywords:["pressure","gauge","psi","bar","measurement","hydraulic"],    viewBox:"0 0 24 24", path:"M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 2a8 8 0 1 1 0 16A8 8 0 0 1 12 4zm0 3a5 5 0 0 0-4.9 4h9.8A5 5 0 0 0 12 7zm-1 6h2v4h-2z" },
+      { name:"torque",        keywords:["torque","rotation","wrench","force","mechanical","tighten"],  viewBox:"0 0 24 24", path:"M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6 6 6 0 0 1-6 6 6 6 0 0 1-6-6H4a8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8z" },
+      { name:"bearing",       keywords:["bearing","roller","rotation","mechanical","friction","shaft"],viewBox:"0 0 24 24", path:"M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 4a6 6 0 1 1 0 12A6 6 0 0 1 12 6zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 1.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z" },
+      { name:"circuit",       keywords:["circuit","electrical","electronic","board","wiring","pcb"],   viewBox:"0 0 24 24", path:"M8 4H4v4h4V4zM4 16h4v4H4v-4zm8-6H8v4h4v-4zm4-6h4v4h-4V4zm0 12h4v4h-4v-4zM8 8H4v2h2v2h2V8zm8-4h4v2h-2v2h-2V4zM8 16H4v-2h2v-2h2v4zm8 0h4v-2h-2v-2h-2v4z" },
+      { name:"compressor",    keywords:["compressor","air","pneumatic","pressure","atlas","copco"],    viewBox:"0 0 24 24", path:"M20 3H4v2h16V3zm0 4H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-8 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" },
+      { name:"factory",       keywords:["factory","plant","industrial","manufacturing","facility"],    viewBox:"0 0 24 24", path:"M4 20V8.5L10 5v3.5l6-3.5v15H4zm2-2h12V7.5l-6 3.5V7.5l-6 3V18zm2-2h2v-4H8v4zm4 0h2v-4h-2v4z" },
+      { name:"crane",         keywords:["crane","lift","construction","heavy","hoisting","machine"],   viewBox:"0 0 24 24", path:"M4 3h2v9H4zm14 0h2v6h-2zm-9 0h2v6H9zm-1 9h8v1H8zM5 19a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm10 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0zM7 13h10v4a4 4 0 0 0-10 0v-4z" },
+      { name:"temperature",   keywords:["temperature","thermometer","heat","thermal","sensor","temp"],  viewBox:"0 0 24 24", path:"M15 13V5a3 3 0 0 0-6 0v8a5 5 0 1 0 6 0zm-3 7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm1-7.27V5a1 1 0 0 0-2 0v7.73a3 3 0 1 0 2 0z" },
+      { name:"vibration",     keywords:["vibration","wave","frequency","oscillation","sensor","noise"],viewBox:"0 0 24 24", path:"M3 12h2l2-6 4 12 4-9 2 3h2" },
+      { name:"flowchart",     keywords:["flowchart","process","workflow","diagram","engineering"],     viewBox:"0 0 24 24", path:"M9 4h6v4H9zm6 4h2l1 3h-3zm-6 0H7L6 11H9zm3 3v2m0 2v2m0 2h-3v3h6v-3h-3z" },
+      { name:"blueprint",     keywords:["blueprint","plan","design","technical","drawing","cad"],      viewBox:"0 0 24 24", path:"M3 3h18v18H3V3zm2 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h6v2H7v-2z" },
+      { name:"sensor",        keywords:["sensor","detect","iot","measure","signal","monitor"],        viewBox:"0 0 24 24", path:"M12 4a8 8 0 0 0-8 8h2a6 6 0 0 1 6-6V4zm0 4a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2v-2zm0 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7.07-7.07l-1.41 1.41A8 8 0 0 1 20 12h2a10 10 0 0 0-2.93-7.07z" },
+      { name:"maintenance",   keywords:["maintenance","service","repair","scheduled","upkeep","pm"],  viewBox:"0 0 24 24", path:"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l6 2.67V11c0 3.78-2.45 7.32-6 8.9-3.55-1.58-6-5.12-6-8.9V7.67L12 5zm-1 3v5h2V8h-2zm0 6v2h2v-2h-2z" },
+      { name:"quality",       keywords:["quality","qc","inspection","check","standard","iso"],        viewBox:"0 0 24 24", path:"M12 1l2.39 7.26H22l-6.19 4.5 2.38 7.26L12 15.52l-6.19 4.5 2.38-7.26L2 8.26h7.61z" },
+      { name:"efficiency",    keywords:["efficiency","performance","speed","optimize","kpi","output"], viewBox:"0 0 24 24", path:"M13 2.05v2.02a8 8 0 0 1 5.93 13.11L17.5 15.7A6 6 0 0 0 13 6.08V10l-4-4 4-4v.05zM11 21.95v-2.02A8 8 0 0 1 5.07 6.82L6.5 8.3A6 6 0 0 0 11 17.92V14l4 4-4 4v-.05z" },
+
+      /* ── DATA & ANALYTICS ── */
+      { name:"database",      keywords:["database","db","sql","storage","server","data"],             viewBox:"0 0 24 24", path:"M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zm0 14c-3.87 0-6-1.5-6-2v-2.23C7.34 15.55 9.58 16 12 16s4.66-.45 6-1.23V17c0 .5-2.13 2-6 2zm0-4c-3.87 0-6-1.5-6-2V9.77C7.34 10.55 9.58 11 12 11s4.66-.45 6-1.23V13c0 .5-2.13 2-6 2z" },
+      { name:"analytics",     keywords:["analytics","data","kpi","dashboard","metrics","insight"],    viewBox:"0 0 24 24", path:"M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 3l4 4-1.4 1.4L13 9.8V15h-2V9.8l-1.6 1.6L8 10l4-4zm-5 9h10v2H7v-2z" },
+      { name:"pipeline-data", keywords:["pipeline","etl","data","flow","integration","processing"],   viewBox:"0 0 24 24", path:"M21 3H3v4h18V3zM3 13h18v-4H3zm0 6h18v-2H3v2z" },
+      { name:"trend-up",      keywords:["trend","growth","increase","kpi","performance","positive"],  viewBox:"0 0 24 24", path:"M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z" },
+      { name:"trend-down",    keywords:["trend","decline","decrease","loss","negative","kpi"],        viewBox:"0 0 24 24", path:"M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6h-6z" },
+      { name:"pie-chart",     keywords:["pie","chart","percentage","share","breakdown","report"],     viewBox:"0 0 24 24", path:"M11 2v20c-5.07-.5-9-4.79-9-10s3.93-9.5 9-10zm2.03 0v8.99H22c-.47-4.74-4.24-8.52-8.97-8.99zm0 11.01V22c4.74-.47 8.5-4.25 8.97-8.99h-8.97z" },
+      { name:"scatter",       keywords:["scatter","plot","correlation","data","points","analysis"],   viewBox:"0 0 24 24", path:"M7 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-7a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" },
+      { name:"report",        keywords:["report","document","data","summary","export","pdf"],         viewBox:"0 0 24 24", path:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" },
+      { name:"api",           keywords:["api","integration","connect","endpoint","rest","data"],      viewBox:"0 0 24 24", path:"M4 8h4V4H4zm6 12h4v-4h-4zm-6 0h4v-4H4zm0-6h4v-4H4zm6 0h4v-4h-4zm6-10v4h4V4zm-6 4h4V4h-4zm6 6h4v-4h-4zm0 6h4v-4h-4z" },
+      { name:"cloud-data",    keywords:["cloud","data","storage","aws","azure","iot","server"],       viewBox:"0 0 24 24", path:"M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z" },
+      { name:"iot",           keywords:["iot","internet","things","sensor","connected","device"],     viewBox:"0 0 24 24", path:"M1 9l2 2a13 13 0 0 1 18 0l2-2A16 16 0 0 0 1 9zm4 4 2 2a7 7 0 0 1 10 0l2-2A10 10 0 0 0 5 13zm5 5 2 2 2-2a3 3 0 0 0-4 0z" },
+      { name:"ai",            keywords:["ai","artificial","intelligence","ml","machine","learning"],  viewBox:"0 0 24 24", path:"M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2zM9 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" },
+      { name:"algorithm",     keywords:["algorithm","logic","code","process","compute","function"],   viewBox:"0 0 24 24", path:"M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" },
+
+      /* ── MANAGEMENT & OPERATIONS ── */
+      { name:"project",       keywords:["project","management","plan","milestone","gantt","task"],    viewBox:"0 0 24 24", path:"M3 5h2V3H3v2zm0 8h2v-2H3v2zm4 8h2v-2H7v2zm-4 0h2v-2H3v2zm0-4h2v-2H3v2zm8-12h2V3h-2v2zm8 8h2v-2h-2v2zm0-8h2V3h-2v2zM7 5h2V3H7v2zm0 8h2v-2H7v2zM3 9h2V7H3v2zm16 8h2v-2h-2v2zm-4 4h2v-2h-2v2zm4-16h2V3h-2v2zm0 8h2v-2h-2v2zM11 9h2V7h-2v2zm4 8h2v-2h-2v2zm0-16h2V3h-2v2zm-4 4h2V7h-2v2zm0 8h2v-2h-2v2z" },
+      { name:"checklist",     keywords:["checklist","todo","task","list","audit","inspection"],       viewBox:"0 0 24 24", path:"M9 11l-4 4-2-2-1.5 1.5L5 18 10.5 12.5 9 11zM9 3l-4 4-2-2-1.5 1.5L5 10 10.5 4.5 9 3zm5 2h9v2h-9zm0 8h9v2h-9zm0 8h9v2h-9z" },
+      { name:"workflow",      keywords:["workflow","process","bpm","automation","steps","sequence"],  viewBox:"0 0 24 24", path:"M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1h-2zm3 18H5V8h14v11z" },
+      { name:"kpi",           keywords:["kpi","metric","performance","indicator","target","goal"],    viewBox:"0 0 24 24", path:"M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" },
+      { name:"target",        keywords:["target","goal","aim","objective","bullseye","milestone"],    viewBox:"0 0 24 24", path:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-12a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" },
+      { name:"team",          keywords:["team","group","people","org","department","staff"],          viewBox:"0 0 24 24", path:"M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" },
+      { name:"organization",  keywords:["organization","hierarchy","structure","org","chart","tree"], viewBox:"0 0 24 24", path:"M17 12h-2v-2h2v2zm-4 0h-2v-2h2v2zm-4 0H7v-2h2v2zM4 6v4h16V6H4zm0 6h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z" },
+      { name:"meeting",       keywords:["meeting","conference","presentation","board","discuss"],     viewBox:"0 0 24 24", path:"M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z" },
+      { name:"approval",      keywords:["approval","sign","authorize","validate","permit","stamp"],   viewBox:"0 0 24 24", path:"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" },
+      { name:"inventory",     keywords:["inventory","stock","warehouse","count","items","asset"],     viewBox:"0 0 24 24", path:"M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z" },
+      { name:"procurement",   keywords:["procurement","purchase","order","supply","vendor","buy"],   viewBox:"0 0 24 24", path:"M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.9 18 9 18h12v-2H9.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 23.25 5H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" },
+      { name:"safety",        keywords:["safety","hazard","protection","ppe","risk","helmet"],       viewBox:"0 0 24 24", path:"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12V11c0 4.22-2.85 8.15-7 9.5-4.15-1.35-7-5.28-7-9.5V6.3l7-3.12z" },
+      { name:"compliance",    keywords:["compliance","regulation","audit","standard","rule","law"],   viewBox:"0 0 24 24", path:"M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm-9 13l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z" },
+      { name:"supply-chain",  keywords:["supply","chain","logistics","distribution","shipping"],     viewBox:"0 0 24 24", path:"M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5S5.17 15.5 6 15.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" },
+      { name:"co2",           keywords:["co2","emission","carbon","environment","sustainability","green"],viewBox:"0 0 24 24", path:"M17 8C8 10 5.9 16.17 3.82 20.54L5.71 21.5A27.45 27.45 0 0 1 8 15c2.77 2.77 6.23 3.68 10 4v-4c-2.91.13-5.24-.89-7.22-2.79C12.15 11.72 14.42 10 17 10V8z" },
+      { name:"energy",        keywords:["energy","power","electricity","lightning","watt","kw"],     viewBox:"0 0 24 24", path:"M7 2v11h3v9l7-12h-4l4-8z" },
+      { name:"network",       keywords:["network","topology","nodes","connect","infrastructure"],     viewBox:"0 0 24 24", path:"M15 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM5 5a3 3 0 1 1 0 6A3 3 0 0 1 5 5zm14 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-7.07 2.14l4.24 7.07M6.93 7.14l4.14 6.93" },
+
+      /* ── PURPOSE & VISION ── */
+      { name:"purpose",       keywords:["purpose","mission","vision","why","direction","meaning"],    viewBox:"0 0 24 24", path:"M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-13a5 5 0 1 0 0 10A5 5 0 0 0 12 7zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-4a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" },
+      { name:"vision",        keywords:["vision","sight","future","direction","telescope","foresight"],viewBox:"0 0 24 24", path:"M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" },
+      { name:"mission",       keywords:["mission","goal","objective","aim","purpose","direction"],    viewBox:"0 0 24 24", path:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" },
+      { name:"compass",       keywords:["compass","direction","navigate","guide","explore","north"],  viewBox:"0 0 24 24", path:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-5.5-2.5l7-3 3-7-7 3-3 7zm5.5-4.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" },
+      { name:"lighthouse",    keywords:["lighthouse","beacon","guide","light","direction","vision"],  viewBox:"0 0 24 24", path:"M12 2L8 7H5v2l2 1-1 9h12l-1-9 2-1V7h-3L12 2zm0 3l2 2h-4l2-2zm1 5v6h-2v-6h2zM5 20h14v2H5z" },
+      { name:"rocket",        keywords:["rocket","launch","startup","innovation","growth","ambition"],viewBox:"0 0 24 24", path:"M12 2.5s4 2 4 9.5c0 2.49-1 4.5-1 4.5H9s-1-2.01-1-4.5c0-7.5 4-9.5 4-9.5zM9 16.5s0 3 3 5c3-2 3-5 3-5H9zM6 10.5c-1.5.5-2 2-2 3s.5 2.5 2 3l1-2-1-4zM18 10.5l1 4-1 2c1.5-.5 2-2 2-3s-.5-2.5-2-3z" },
+      { name:"roadmap",       keywords:["roadmap","plan","path","journey","strategy","future"],       viewBox:"0 0 24 24", path:"M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z" },
+
+      /* ── VALUES & CULTURE ── */
+      { name:"value",         keywords:["value","worth","principle","ethics","integrity","core"],     viewBox:"0 0 24 24", path:"M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27z" },
+      { name:"integrity",     keywords:["integrity","honest","trust","ethical","principle","moral"],  viewBox:"0 0 24 24", path:"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" },
+      { name:"respect",       keywords:["respect","dignity","care","honor","regard","esteem"],        viewBox:"0 0 24 24", path:"M12 21.2C5.4 16.7 2 13 2 9a5 5 0 0 1 10-1h.08A5 5 0 0 1 22 9c0 4-3.4 7.7-10 12.2z" },
+      { name:"excellence",    keywords:["excellence","quality","best","premium","superior","award"],  viewBox:"0 0 24 24", path:"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" },
+      { name:"diversity",     keywords:["diversity","inclusion","equality","belonging","different"],  viewBox:"0 0 24 24", path:"M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" },
+      { name:"transparency",  keywords:["transparency","open","clear","honest","visible","glass"],   viewBox:"0 0 24 24", path:"M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" },
+      { name:"accountability", keywords:["accountability","responsible","ownership","duty","answer"], viewBox:"0 0 24 24", path:"M9 11l-4 4-2-2-1.5 1.5L5 18l5.5-5.5L9 11zM21.5 5.5L11 16l-3.5-3.5L6 14l5 5L23 7 21.5 5.5z" },
+
+      /* ── PEOPLE & RELATIONSHIPS ── */
+      { name:"people",        keywords:["people","humans","community","group","society","crowd"],     viewBox:"0 0 24 24", path:"M1 20v-2.5C1 15.57 3.13 14 6 14c.49 0 .96.05 1.41.14A5.98 5.98 0 0 0 6 17.5V20H1zm7 0v-2.5c0-2.21 2.69-4 6-4s6 1.79 6 4V20H8zm14 0h-5v-2.5a5.98 5.98 0 0 0-1.41-3.86C16.04 14.05 16.51 14 17 14c2.87 0 5 1.57 5 3.5V20zM6 13a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm12 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm-6 0a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" },
+      { name:"commitment",    keywords:["commitment","pledge","promise","dedicated","loyalty","vow"],  viewBox:"0 0 24 24", path:"M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3z" },
+      { name:"empowerment",   keywords:["empowerment","empower","strength","enable","capacity"],     viewBox:"0 0 24 24", path:"M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z" },
+      { name:"wellbeing",     keywords:["wellbeing","health","wellness","happy","balance","life"],   viewBox:"0 0 24 24", path:"M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-1-5h2v2h-2zm0-8h2v6h-2z" },
+      { name:"collaboration", keywords:["collaboration","teamwork","together","cooperate","joint"],  viewBox:"0 0 24 24", path:"M15 14c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm-9-4a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm15.4 4.06C22.55 14.78 24 15.77 24 17v2h-4v-2c0-1.05-.54-1.96-1.35-2.66.47-.1.96-.16 1.46-.16a6.4 6.4 0 0 1 1.29.12zM6 14c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" },
+      { name:"leadership",    keywords:["leadership","leader","guide","inspire","lead","influence"],  viewBox:"0 0 24 24", path:"M12 3L1 9l4 2.18V17h2v-4.82L9 13.36V17c0 1.1 1.34 2 3 2s3-.9 3-2v-3.64l4-2.18V17h2v-5.82L23 9 12 3zm6.18 6L12 12.72 5.82 9 12 5.28 18.18 9z" },
+      { name:"mentorship",    keywords:["mentorship","mentor","coach","guide","teach","develop"],    viewBox:"0 0 24 24", path:"M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7zm1-11h-2v3H8v2h3v3h2v-3h3v-2h-3z" },
+      { name:"engagement",    keywords:["engagement","involve","participate","connect","interact"],  viewBox:"0 0 24 24", path:"M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" },
+
+      /* ── GROWTH & INNOVATION ── */
+      { name:"growth",        keywords:["growth","increase","rise","expand","scale","progress"],     viewBox:"0 0 24 24", path:"M3.5 18.5l6-6 4 4L22 6.92 20.59 5.5l-7.09 8-4-4L2 17l1.5 1.5z" },
+      { name:"innovation",    keywords:["innovation","idea","creative","lightbulb","invent","new"],  viewBox:"0 0 24 24", path:"M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7z" },
+      { name:"transformation",keywords:["transformation","change","evolve","shift","adapt","digital"],viewBox:"0 0 24 24", path:"M21 11L6.414 11 11.707 5.707 10.293 4.293 2.586 12 10.293 19.707 11.707 18.293 6.414 13 21 13z" },
+      { name:"agility",       keywords:["agility","agile","fast","flexible","adapt","sprint"],       viewBox:"0 0 24 24", path:"M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z" },
+      { name:"creativity",    keywords:["creativity","art","design","creative","idea","paint"],      viewBox:"0 0 24 24", path:"M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" },
+      { name:"learning",      keywords:["learning","education","skill","knowledge","training","grow"],viewBox:"0 0 24 24", path:"M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" },
+      { name:"resilience",    keywords:["resilience","bounce","recover","strong","withstand","adapt"],viewBox:"0 0 24 24", path:"M12 5c-3.87 0-7 3.13-7 7h2c0-2.76 2.24-5 5-5s5 2.24 5 5-2.24 5-5 5c-1.38 0-2.63-.56-3.54-1.46L10 14H3v7l2.47-2.47A8.963 8.963 0 0 0 12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9z" },
+      { name:"ambition",      keywords:["ambition","aspire","strive","drive","achieve","reach"],     viewBox:"0 0 24 24", path:"M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z" },
+
+      /* ── TRUST & RELATIONSHIPS ── */
+      { name:"trust",         keywords:["trust","reliable","faith","confidence","belief","secure"],  viewBox:"0 0 24 24", path:"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93-2.67-1.14-5-4.43-5-7.93V7.18L12 5z" },
+      { name:"partnership",   keywords:["partnership","partner","alliance","collaborate","together"], viewBox:"0 0 24 24", path:"M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7" },
+      { name:"loyalty",       keywords:["loyalty","loyal","faithful","devoted","dedicated","bond"],  viewBox:"0 0 24 24", path:"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" },
+      { name:"reliability",   keywords:["reliability","dependable","consistent","stable","solid"],   viewBox:"0 0 24 24", path:"M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" },
+      { name:"credibility",   keywords:["credibility","credible","authority","reputation","brand"],  viewBox:"0 0 24 24", path:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" },
+
+      /* ── SUSTAINABILITY & IMPACT ── */
+      { name:"sustainability", keywords:["sustainability","sustainable","green","eco","planet","future"],viewBox:"0 0 24 24", path:"M17 8C8 10 5.9 16.17 3.82 20.54L5.71 21.5A27.45 27.45 0 0 1 8 15c2.77 2.77 6.23 3.68 10 4v-4c-2.91.13-5.24-.89-7.22-2.79C12.15 11.72 14.42 10 17 10V8z" },
+      { name:"impact",        keywords:["impact","effect","result","change","difference","outcome"],  viewBox:"0 0 24 24", path:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" },
+      { name:"responsibility", keywords:["responsibility","social","csr","duty","steward","care"],   viewBox:"0 0 24 24", path:"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" },
+      { name:"balance",       keywords:["balance","equilibrium","fair","equal","harmony","scale"],   viewBox:"0 0 24 24", path:"M17 4h3v16h-3V4zM5 14h3v6H5v-6zm6-5h3v11h-3V9z" },
+      { name:"global",        keywords:["global","world","international","earth","planet","reach"],  viewBox:"0 0 24 24", path:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" },
+      { name:"community",     keywords:["community","society","group","local","neighborhood","belong"],viewBox:"0 0 24 24", path:"M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" },
+
+      /* ── STRATEGY & PERFORMANCE ── */
+      { name:"strategy",      keywords:["strategy","strategic","plan","chess","think","long-term"],  viewBox:"0 0 24 24", path:"M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" },
+      { name:"performance",   keywords:["performance","speed","fast","gauge","meter","efficiency"],  viewBox:"0 0 24 24", path:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" },
+      { name:"quality",       keywords:["quality","standard","grade","premium","badge","certified"], viewBox:"0 0 24 24", path:"M12 1l2.753 5.567 6.247.907-4.5 4.383 1.061 6.19L12 15.183l-5.561 2.864 1.061-6.19-4.5-4.383 6.247-.907L12 1z" },
+      { name:"milestone",     keywords:["milestone","achievement","reached","celebrate","done"],     viewBox:"0 0 24 24", path:"M5 3l3.057-3L12 3.5 15.943 0 19 3v18H5V3zm2 15h10V5H7v13zm2-2v-3h6v3H9zm0-5V9h6v2H9z" },
+      { name:"feedback",      keywords:["feedback","review","opinion","comment","rate","response"],  viewBox:"0 0 24 24", path:"M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z" },
+      { name:"recognition",   keywords:["recognition","award","celebrate","honor","achieve","win"],  viewBox:"0 0 24 24", path:"M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z" },
+    ];
+
+    /* ── 2. ICONIFY free API sources ─────────────────────────────────────
+       Fetches SVG path data from four free open-source icon sets.
+       API docs: https://iconify.design/docs/api/
+       Sets used:
+         • mdi        — Material Design Icons  (7 000+ icons)
+         • fluent     — Microsoft Fluent UI     (5 000+ icons)
+         • tabler     — Tabler Icons            (4 000+ icons)
+         • ph         — Phosphor Icons          (6 000+ icons)
+    ──────────────────────────────────────────────────────────────────── */
+    /* ── Remote icon sources (all via Iconify open API — no key needed) ──
+       Strategy:
+         Step 1 → Search Iconify globally (no prefix filter) — returns top
+                  matches across ALL 150+ collections at once.
+         Step 2 → Also search each priority prefix explicitly to guarantee
+                  coverage from the most popular libraries.
+         Step 3 → Bulk-fetch ALL icon SVG bodies in one API call per prefix
+                  using the ?icons= query param (much faster & reliable).
+
+       Libraries covered (samples):
+         mdi        Material Design Icons   7 000+
+         tabler     Tabler Icons            5 500+
+         ph         Phosphor Icons          6 600+
+         lucide     Lucide                  1 400+
+         ri         Remix Icon              2 800+
+         bi         Bootstrap Icons         2 000+
+         fa-solid   Font Awesome Solid      1 400+
+         feather    Feather                   280+
+         heroicons  Heroicons                 300+
+         ion        Ionicons                1 300+
+         carbon     IBM Carbon              2 100+
+         octicon    GitHub Octicons           300+
+         fluent     Fluent UI               5 000+
+         solar      Solar Icons             7 000+
+         clarity    VMware Clarity            900+
+         uil        Unicons Line            1 200+
+    ────────────────────────────────────────────────────────────────── */
+
+    const LABEL_MAP = {
+      mdi: "Material", tabler: "Tabler", ph: "Phosphor", lucide: "Lucide",
+      ri: "Remix", bi: "Bootstrap", "fa-solid": "Font Awesome",
+      feather: "Feather", heroicons: "Heroicons", ion: "Ionicons",
+      carbon: "IBM Carbon", octicon: "GitHub", fluent: "Fluent UI",
+      solar: "Solar", clarity: "Clarity", uil: "Unicons",
+      "fa-regular": "FA Regular", "fa-brands": "FA Brands",
+      mingcute: "MingCute", iconoir: "Iconoir", radix: "Radix UI",
+      "simple-icons": "Simple Icons", "line-md": "Line MD",
+    };
+
+    /* Bulk-fetch all icons from one prefix using the ?icons= API */
+    async function bulkFetchPrefix(prefix, iconNames) {
+      if (!iconNames.length) return [];
+      const label = LABEL_MAP[prefix] || prefix.toUpperCase();
+
+      // Cap how many icons we ask for per prefix, and split into chunks
+      // that keep the URL well under browser/API length limits.
+      const capped = iconNames.slice(0, 60);
+      const chunks = [];
+      let chunk = [];
+      let len = 0;
+      capped.forEach(name => {
+        if (len + name.length + 1 > 350 && chunk.length) {
+          chunks.push(chunk);
+          chunk = [];
+          len = 0;
+        }
+        chunk.push(name);
+        len += name.length + 1;
+      });
+      if (chunk.length) chunks.push(chunk);
+
+      try {
+        const results = await Promise.all(chunks.map(async (names) => {
+          const joined = names.join(",");
+          const r = await fetch(`https://api.iconify.design/${prefix}.json?icons=${joined}`);
+          if (!r.ok) return {};
+          const data = await r.json();
+          return { icons: data.icons || {}, width: data.width || 24, height: data.height || 24 };
+        }));
+
+        const out = [];
+        results.forEach(({ icons, width, height }) => {
+          if (!icons) return;
+          Object.entries(icons).forEach(([iconName, iconData]) => {
+            out.push({
+              name:    iconName.replace(/-/g, " "),
+              source:  label,
+              keywords:[iconName],
+              viewBox: `0 0 ${iconData.width || width || 24} ${iconData.height || height || 24}`,
+              rawBody: iconData.body || "",
+              isRaw:   true,
+            });
+          });
+        });
+        return out;
+      } catch (_) { return []; }
+    }
+
+    async function fetchIconifyIcons(query) {
+      if (!query || query.trim().length < 2) return [];
+      const q = encodeURIComponent(query.trim());
+
+      /* ── Step 1: Global search — no prefix, gets best matches everywhere */
+      const globalSearch = fetch(
+        `https://api.iconify.design/search?query=${q}&limit=120`
+      ).then(r => r.ok ? r.json() : { icons: [] }).catch(() => ({ icons: [] }));
+
+      /* ── Step 2: Per-prefix search for priority libraries ── */
+      const priorityPrefixes = [
+        /* ── General purpose UI ── */
+        "mdi",             /* Material Design Icons — 7 000+ */
+        "mdi-light",       /* Material Design Icons light variant */
+        "material-symbols",/* Google Material Symbols — 2 500+ */
+        "tabler",          /* Tabler — 4 200+ clean stroke icons */
+        "ph",              /* Phosphor — 6 000+ versatile icons */
+        "lucide",          /* Lucide — 1 000+ clean open-source */
+        "ri",              /* Remix Icons — 2 700+ */
+        "bi",              /* Bootstrap Icons — 1 900+ */
+        "fa-solid",        /* Font Awesome Solid — 1 000+ */
+        "fa-regular",      /* Font Awesome Regular */
+        "fa-brands",       /* Font Awesome Brands — logos */
+        "feather",         /* Feather — 280 minimal icons */
+        "heroicons",       /* Heroicons by Tailwind — 292 icons */
+        "ion",             /* Ionicons — 1 300+ */
+        "carbon",          /* IBM Carbon — 2 100+ */
+        "fluent",          /* Microsoft Fluent — 16 000+ */
+        "fluent-emoji-high-contrast", /* Fluent Emoji monochrome */
+        "solar",           /* Solar — 6 900+ bold/outline */
+        "clarity",         /* VMware Clarity — 1 100+ */
+        "uil",             /* Unicons Line — 1 000+ */
+        "mingcute",        /* MingCute — 1 900+ */
+        "iconoir",         /* Iconoir — 1 300+ stroke icons */
+        "line-md",         /* Line MD — animated/outline */
+        "akar-icons",      /* Akar — 400+ minimal icons */
+        "ant-design",      /* Ant Design Icons — 780+ */
+        "octicon",         /* GitHub Octicons — 500+ */
+        "radix-icons",     /* Radix UI Icons — 300+ */
+        "charm",           /* Charm Icons — 400+ sharp icons */
+        "ci",              /* coolicons — 200+ clean icons */
+        "basil",           /* Basil Icons — 200 outline/solid */
+        "quill",           /* Quill Icons — 140 2px stroke */
+        "zondicons",       /* Zondicons — 200+ filled icons */
+
+        /* ── Engineering / Industrial / Technical ── */
+        "codicon",         /* VS Code developer icons */
+        "eos-icons",       /* Red Hat enterprise open source */
+        "gravity-ui",      /* Yandex Gravity — data/tech icons */
+        "streamline",      /* Streamline — 3 000+ pro icons */
+        "hugeicons",       /* HugeIcons — 3 600+ incl. industry */
+        "arcticons",       /* Detailed system & app icons */
+        "pepicons-pop",    /* Clean modern pop icons */
+        "cil",             /* CoreUI — dashboard/UI focused */
+        "healthicons",     /* Health & medical icons — 2 000+ */
+        "medical-icon",    /* Medical & hospital icons */
+        "emojione-monotone",/* Emoji One monotone set */
+        "game-icons",      /* Game Icons — 4 000+ incl. tools/industry */
+        "gis",             /* GIS map & geography icons */
+        "map",             /* Map icons — 200+ */
+        "wpf",             /* WPF icons — 2 000+ color icons */
+        "ep",              /* Element Plus — 300+ */
+        "pajamas",         /* GitLab Pajamas — 300+ */
+
+        /* ── Brand / Logo icons ── */
+        "simple-icons",    /* Simple Icons — 2 900+ brand logos */
+        "cib",             /* CoreUI Brand icons */
+        "logos",           /* Logos — dev & tech brand SVGs */
+        "devicon",         /* Devicon — programming language logos */
+
+        /* ── Utility & miscellaneous ── */
+        "iconamoon",       /* IconaMoon — 300+ clean icons */
+        "lets-icons",      /* Lets icons — 1 000+ */
+        "mynaui",          /* MynaUI — clean outline */
+        "nonicons",        /* Developer & tech niche icons */
+        "vscode-icons",    /* VS Code file/folder type icons */
+        "formkit",         /* FormKit form-specific icons */
+        "majesticons",     /* Majesticons — 720 clean icons */
+        "nimbus",          /* Nimbus — weather & status */
+        "system-uicons",   /* System UI icons */
+        "typcn",           /* Typicons — 336 icons */
+        "entypo",          /* Entypo — 411 icons */
+        "subway",          /* Subway Icons — 300+ */
+        "dashicons",       /* WordPress Dashicons — 300+ */
+        "ei",              /* Evil Icons — 70 minimal SVG */
+        "flat-color-icons",/* Flat Color Icons — 320+ */
+      ];
+
+      /* Only the global search is used now — it already covers every library
+         on Iconify. The old version fired 70+ extra requests per keystroke
+         which got throttled by the browser/API and made search hang. */
+      const globalData = await globalSearch;
+      const prefixResults = [];
+
+      /* ── Collect all icon names, grouped by prefix ── */
+      const byPrefix = {};
+
+      /* From global results */
+      (globalData.icons || []).forEach(fullName => {
+        const [pfx, name] = fullName.split(":");
+        if (!byPrefix[pfx]) byPrefix[pfx] = new Set();
+        byPrefix[pfx].add(name);
+      });
+
+      /* From per-prefix results */
+      prefixResults.forEach(({ prefix, icons }) => {
+        icons.forEach(fullName => {
+          const [pfx, name] = fullName.split(":");
+          if (!byPrefix[pfx]) byPrefix[pfx] = new Set();
+          byPrefix[pfx].add(name);
+        });
+      });
+
+      /* ── Step 3: Bulk-fetch all icons per prefix in parallel ── */
+      const bulkResults = await Promise.all(
+        Object.entries(byPrefix).map(([prefix, nameSet]) =>
+          bulkFetchPrefix(prefix, [...nameSet])
+        )
+      );
+
+      /* Flatten & deduplicate by name+source */
+      const seen = new Set();
+      const results = [];
+      bulkResults.flat().forEach(icon => {
+        const key = `${icon.source}:${icon.name}`;
+        if (!seen.has(key)) { seen.add(key); results.push(icon); }
+      });
+
+      return results;
+    }
+
+    /* ── UI wiring ── */
+    const searchInput    = document.getElementById("searchInput");
+    const searchBtn      = document.getElementById("searchBtn");
+    const colorSelect    = document.getElementById("colorSelect");
+    const iconGrid       = document.getElementById("iconGrid");
+    const emptyState     = document.getElementById("emptyState");
+    const resultsMeta    = document.getElementById("resultsMeta");
+    const resetBtn       = document.getElementById("resetBtn");
+    const downloadAllBtn = document.getElementById("downloadAllBtn");
+
+    function getSelectedColor() { return colorSelect.value; }
+
+    function buildSVGTag(icon, color, size = 128) {
+      let inner;
+      if (icon.isRaw) {
+        inner = icon.rawBody;
+        // 1. Nuke style blocks & defs (class-based color hiding)
+        inner = inner.replace(/<style[\s\S]*?<\/style>/gi, "");
+        inner = inner.replace(/<defs[\s\S]*?<\/defs>/gi, "");
+        // 2. Replace currentColor keyword
+        inner = inner.replace(/currentColor/gi, color);
+        // 3. Replace fill/stroke attributes (skip fill="none")
+        inner = inner.replace(/fill="(?!none")[^"]*"/gi, `fill="${color}"`);
+        inner = inner.replace(/stroke="(?!none")[^"]*"/gi, `stroke="${color}"`);
+        // 4. Strip inline style fill/stroke
+        inner = inner.replace(/style="([^"]*)"/gi, (_, s) => {
+          const c = s.replace(/fill\s*:\s*(?!none)[^;]+;?/gi, "")
+                     .replace(/stroke\s*:\s*(?!none)[^;]+;?/gi, "").trim();
+          return c ? `style="${c}"` : "";
+        });
+        // 5. Inject fill on any shape element still missing a fill attribute
+        ["path","rect","circle","ellipse","polygon","polyline","use"].forEach(tag => {
+          inner = inner.replace(new RegExp(`(<${tag}\\b)([^>]*?)(\\/?>)`, "gi"),
+            (m, open, attrs, close) => /fill\s*=/.test(attrs) ? m : `${open}${attrs} fill="${color}"${close}`);
+        });
+      } else {
+        inner = `<path d="${icon.path}" fill="${color}"/>`;
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${icon.viewBox}" fill="${color}" stroke="none" style="width:52px;height:52px;display:block;flex-shrink:0;">${inner}</svg>`;
+    }
+function createIconCard(icon, color) {
+      const card = document.createElement("div");
+      card.className = "icon-card";
+      card._iconData = icon;
+
+      const preview = document.createElement("div");
+      preview.className = "icon-preview";
+      const svgWrap = document.createElement("div");
+      svgWrap.innerHTML = buildSVGTag(icon, color, 52);
+      const svgEl = svgWrap.querySelector("svg");
+      if (svgEl) { svgEl.setAttribute("width","52"); svgEl.setAttribute("height","52"); svgEl.style.cssText="width:52px!important;height:52px!important;"; }
+      preview.appendChild(svgWrap);
+
+      const nameEl = document.createElement("div");
+      nameEl.className = "icon-name";
+      nameEl.textContent = icon.name;
+
+      const sub = document.createElement("div");
+      sub.className = "icon-sub";
+      sub.textContent = `Color: ${color}`;
+
+      /* Buttons */
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+
+      const dlPng = document.createElement("button");
+      dlPng.className = "btn-primary";
+      dlPng.textContent = "PNG";
+      dlPng.addEventListener("click", () => downloadIconAsPNG(icon, color));
+
+      const dlSvg = document.createElement("button");
+      dlSvg.className = "btn-light";
+      dlSvg.textContent = "SVG";
+      dlSvg.addEventListener("click", () => downloadIconAsSVG(icon, color));
+
+      actions.appendChild(dlPng);
+      actions.appendChild(dlSvg);
+      card.appendChild(preview);
+      card.appendChild(nameEl);
+      card.appendChild(sub);
+      card.appendChild(actions);
+      return card;
+    }
+
+    function filterBuiltin(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return iconLibrary;
+      return iconLibrary.filter(i =>
+        i.name.toLowerCase().includes(q) ||
+        i.keywords.some(k => k.includes(q))
+      );
+    }
+
+    let fetchController = null;
+
+    let activeRender = 0; // cancel stale renders
+
+    async function renderIcons() {
+      const renderId = ++activeRender;
+
+      const query  = searchInput.value.trim();
+      const color  = getSelectedColor();
+      const builtin = filterBuiltin(query);
+
+      iconGrid.innerHTML = "";
+      emptyState.style.display = "none";
+
+      /* Show built-in icons immediately */
+      builtin.forEach(icon => iconGrid.appendChild(createIconCard(icon, color)));
+
+      if (query.length >= 2) {
+        resultsMeta.innerHTML = ``;
+
+        const remote = await fetchIconifyIcons(query);
+
+        if (renderId !== activeRender) return; /* stale — newer search started */
+
+        remote.forEach(icon => iconGrid.appendChild(createIconCard(icon, color)));
+
+        const total = builtin.length + remote.length;
+        resultsMeta.innerHTML = ``;
+
+        if (total === 0) {
+          emptyState.style.display = "block";
+          resultsMeta.textContent  = "No icons found. Try: home, user, arrow, settings, mail…";
+        }
+      } else {
+        resultsMeta.textContent = ``;
+        if (builtin.length === 0) emptyState.style.display = "block";
+      }
+    }
+
+    function svgToPngDataUrl(svgMarkup, size = 512) {
+      return new Promise((resolve, reject) => {
+        const blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+        const url  = URL.createObjectURL(blob);
+        const img  = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          canvas.width = canvas.height = size;
+          canvas.getContext("2d").drawImage(img, 0, 0, size, size);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("SVG render failed")); };
+        img.src = url;
+      });
+    }
+
+    async function downloadIconAsPNG(icon, color) {
+      const svg  = buildSVGTag(icon, color, 512);
+      const data = await svgToPngDataUrl(svg, 512);
+      const a    = document.createElement("a");
+      a.href     = data;
+      a.download = `ac-icon-${icon.name.replace(/\s/g,"-")}-${color.replace("#","")}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    function downloadIconAsSVG(icon, color) {
+      const svg  = buildSVGTag(icon, color, 512);
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement("a");
+      a.href     = url;
+      a.download = `ac-icon-${icon.name.replace(/\s/g,"-")}-${color.replace("#","")}.svg`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function downloadAllVisibleIcons() {
+      const color = getSelectedColor();
+      const cards = iconGrid.querySelectorAll(".icon-card");
+      for (const card of cards) {
+        const svgEl = card.querySelector("svg");
+        if (!svgEl) continue;
+        const svgStr = new XMLSerializer().serializeToString(svgEl);
+        const data   = await svgToPngDataUrl(svgStr, 512);
+        const a      = document.createElement("a");
+        a.href       = data;
+        a.download   = `ac-icon-${Date.now()}.png`;
+        document.body.appendChild(a); a.click(); a.remove();
+        await new Promise(r => setTimeout(r, 180));
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       CUSTOM ICON UPLOAD LOGIC
+    ══════════════════════════════════════════ */
+    let uploadColor = "#054E5A";
+    let uploadedIcons = []; // { id, name, svgBody }
+
+    function setUploadColor(color, chip) {
+      uploadColor = color;
+      document.querySelectorAll(".color-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      recolorAllUploaded();
+    }
+
+    function recolorAllUploaded() {
+      uploadedIcons.forEach(icon => {
+        const card = document.getElementById("ucard-" + icon.id);
+        if (!card) return;
+        if (icon.isPNG) {
+          const img = card.querySelector(".uploaded-preview img");
+          if (img) recolorPNG(icon.originalDataUrl, uploadColor, icon.width, icon.height).then(url => { img.src = url; });
+        } else {
+          const preview = card.querySelector(".uploaded-preview");
+          preview.innerHTML = recolorSVG(icon.svgBody, uploadColor);
+          const s = preview.querySelector("svg");
+          if (s) { s.setAttribute("width","52"); s.setAttribute("height","52"); s.style.cssText="width:52px!important;height:52px!important;"; }
+        }
+      });
+    }
+
+    function recolorSVG(svgBody, color) {
+      let out = svgBody;
+
+      // 1. Remove <style> blocks — Flaticon/Noun Project hide colors here
+      out = out.replace(/<style[\s\S]*?<\/style>/gi, "");
+
+      // 2. Remove <defs> gradient blocks
+      out = out.replace(/<defs[\s\S]*?<\/defs>/gi, "");
+
+      // 3. Strip inline style fill/stroke
+      out = out.replace(/style="([^"]*)"/gi, (_, s) => {
+        const cleaned = s
+          .replace(/fill\s*:\s*(?!none\b)[^;]+;?/gi, "")
+          .replace(/stroke\s*:\s*(?!none\b)[^;]+;?/gi, "")
+          .replace(/color\s*:\s*[^;]+;?/gi, "").trim();
+        return cleaned ? `style="${cleaned}"` : "";
+      });
+
+      // 4. Replace currentColor
+      out = out.replace(/currentColor/gi, color);
+
+      // 5. Replace existing fill/stroke attributes (not none) — double AND single quotes
+      out = out.replace(/fill="(?!none\b)[^"]*"/gi, `fill="${color}"`);
+      out = out.replace(/fill='(?!none\b)[^']*'/gi, `fill="${color}"`);
+      out = out.replace(/stroke="(?!none\b)[^"]*"/gi, `stroke="${color}"`);
+      out = out.replace(/stroke='(?!none\b)[^']*'/gi, `stroke="${color}"`);
+      // Also handle fill set to named black/white
+      out = out.replace(/fill="(?:black|#000|#000000)"/gi, `fill="${color}"`);
+      out = out.replace(/fill='(?:black|#000|#000000)'/gi, `fill="${color}"`);
+
+      // 6. KEY FIX: Add fill to shape elements that have NO fill attribute
+      //    These are elements whose color was ONLY defined via class+style (now deleted)
+      const shapes = ["path","rect","circle","ellipse","polygon","polyline","use"];
+      shapes.forEach(tag => {
+        // Match opening tags of this element that do NOT already have fill=
+        const re = new RegExp(`(<${tag}(?![a-z])[^>]*?)(?<!fill="[^"]*")>`, "gi");
+        out = out.replace(new RegExp(`(<${tag}\\b)([^>]*?)(/?>)`, "gi"), (match, open, attrs, close) => {
+          // Skip if already has fill
+          if (/fill\s*=/.test(attrs)) return match;
+          // Skip if fill is none
+          if (/fill\s*=\s*"none"/.test(attrs)) return match;
+          // Inject fill
+          return `${open}${attrs} fill="${color}"${close}`;
+        });
+      });
+
+      // 7. Remove class attributes (now useless since style block is gone)
+      out = out.replace(/\s*class="[^"]*"/gi, "");
+
+      // 8. Set fill on SVG root as universal fallback
+      if (/<svg/.test(out)) {
+        out = out.replace(/(<svg\b[^>]*?)(\s*\/?>)/, (match, attrs, close) => {
+          const cleanAttrs = attrs.replace(/\s*fill="[^"]*"/, "");
+          return `${cleanAttrs} fill="${color}"${close}`;
+        });
+      }
+
+      // 9. Remove fixed width/height so CSS controls the size
+      out = out.replace(/(<svg\b[^>]*?)\s+width="[^"]*"/i, "$1");
+      out = out.replace(/(<svg\b[^>]*?)\s+height="[^"]*"/i, "$1");
+
+      // 10. Ensure xmlns
+      if (!out.includes('xmlns=')) {
+        out = out.replace(/<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+
+      return out;
+    }
+
+    function addUploadedIcon(name, svgBody) {
+      const id = Date.now() + Math.random();
+      uploadedIcons.push({ id, name, svgBody });
+      renderUploadedCard({ id, name, svgBody });
+    }
+
+    function renderUploadedCard(icon) {
+      const grid = document.getElementById("uploadedGrid");
+      const card = document.createElement("div");
+      card.className = "uploaded-card";
+      card.id = "ucard-" + icon.id;
+
+      // Delete button
+      const del = document.createElement("button");
+      del.className = "uploaded-delete";
+      del.innerHTML = "&#x2715;";
+      del.title = "Remove";
+      del.onclick = () => {
+        card.remove();
+        uploadedIcons = uploadedIcons.filter(i => i.id !== icon.id);
+      };
+
+      // Preview
+      const preview = document.createElement("div");
+      preview.className = "uploaded-preview";
+      preview.innerHTML = recolorSVG(icon.svgBody, uploadColor);
+      const svgEl = preview.querySelector("svg");
+      if (svgEl) { svgEl.setAttribute("width","52"); svgEl.setAttribute("height","52"); svgEl.style.cssText="width:52px!important;height:52px!important;"; }
+
+      // Name
+      const nameEl = document.createElement("div");
+      nameEl.className = "uploaded-name";
+      nameEl.textContent = icon.name;
+
+      // Sub
+      const sub = document.createElement("div");
+      sub.className = "uploaded-sub";
+      sub.textContent = "Custom icon";
+
+      // Actions
+      const actions = document.createElement("div");
+      actions.className = "uploaded-actions";
+
+      const dlPng = document.createElement("button");
+      dlPng.className = "btn-primary";
+      dlPng.textContent = "PNG";
+      dlPng.onclick = async () => {
+        const colored = recolorSVG(icon.svgBody, uploadColor);
+        const sized = colored.replace(/<svg/, `<svg width="512" height="512"`);
+        const data = await svgToPngDataUrl(sized, 512);
+        const a = document.createElement("a");
+        a.href = data; a.download = `ac-${icon.name}-${uploadColor.replace("#","")}.png`;
+        document.body.appendChild(a); a.click(); a.remove();
+      };
+
+      const dlSvg = document.createElement("button");
+      dlSvg.className = "btn-light";
+      dlSvg.textContent = "SVG";
+      dlSvg.onclick = () => {
+        const colored = recolorSVG(icon.svgBody, uploadColor);
+        const blob = new Blob([colored], { type:"image/svg+xml" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `ac-${icon.name}-${uploadColor.replace("#","")}.svg`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+
+      actions.appendChild(dlPng);
+      actions.appendChild(dlSvg);
+      card.appendChild(del);
+      card.appendChild(preview);
+      card.appendChild(nameEl);
+      card.appendChild(sub);
+      card.appendChild(actions);
+      grid.appendChild(card);
+    }
+
+    // Handle file drop / browse
+    function processSVGFile(file) {
+      const reader = new FileReader();
+      if (file.type === "image/svg+xml" || file.name.endsWith(".svg")) {
+        reader.onload = e => {
+          addUploadedIcon(file.name.replace(/\.svg$/i, ""), e.target.result);
+        };
+        reader.readAsText(file);
+      } else if (file.type === "image/png" || file.name.endsWith(".png")) {
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            // Draw PNG onto canvas, trace non-transparent pixels into recolorable SVG
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width;
+            canvas.height = img.height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0);
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imageData.data;
+            // Build an SVG with a <rect> mask approach using canvas pixel tinting
+            // Store raw pixel data and original size for recoloring via canvas
+            const name = file.name.replace(/\.png$/i, "");
+            // Create a special PNG icon object — recoloring via canvas tinting
+            const id = Date.now() + Math.random();
+            const originalDataUrl = e.target.result;
+            uploadedIcons.push({ id, name, isPNG: true, originalDataUrl, width: img.width, height: img.height });
+            renderUploadedPNGCard({ id, name, isPNG: true, originalDataUrl, width: img.width, height: img.height });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function recolorPNG(originalDataUrl, color, width, height) {
+      const canvas = document.createElement("canvas");
+      canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+      return new Promise(resolve => {
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0);
+          const imageData = ctx.getImageData(0, 0, width, height);
+          const data = imageData.data;
+          const r = parseInt(color.slice(1,3), 16);
+          const g = parseInt(color.slice(3,5), 16);
+          const b = parseInt(color.slice(5,7), 16);
+
+          // Sample corner pixels to detect the "background" color (works for
+          // screenshots that have no real transparency, e.g. white/gray box)
+          const corners = [0, (width-1)*4, (height-1)*width*4, ((height-1)*width + (width-1))*4];
+          let bgR = 0, bgG = 0, bgB = 0, n = 0;
+          corners.forEach(idx => {
+            if (data[idx+3] > 0) { bgR += data[idx]; bgG += data[idx+1]; bgB += data[idx+2]; n++; }
+          });
+          const hasUniformBg = n > 0;
+          if (hasUniformBg) { bgR /= n; bgG /= n; bgB /= n; }
+          const bgThreshold = 30; // how close a pixel must be to bg color to be treated as background
+
+          for (let i = 0; i < data.length; i += 4) {
+            const alpha = data[i+3];
+            if (alpha <= 10) continue; // already transparent, skip
+
+            if (hasUniformBg) {
+              const dist = Math.sqrt(
+                Math.pow(data[i] - bgR, 2) +
+                Math.pow(data[i+1] - bgG, 2) +
+                Math.pow(data[i+2] - bgB, 2)
+              );
+              if (dist < bgThreshold) {
+                data[i+3] = 0; // make background pixel transparent
+                continue;
+              }
+            }
+            // Recolor actual icon pixel, preserve its original alpha for anti-aliased edges
+            data[i]   = r;
+            data[i+1] = g;
+            data[i+2] = b;
+          }
+          ctx.putImageData(imageData, 0, 0);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.src = originalDataUrl;
+      });
+    }
+
+    function renderUploadedPNGCard(icon) {
+      const grid = document.getElementById("uploadedGrid");
+      const card = document.createElement("div");
+      card.className = "uploaded-card";
+      card.id = "ucard-" + icon.id;
+
+      const del = document.createElement("button");
+      del.className = "uploaded-delete";
+      del.innerHTML = "&#x2715;";
+      del.title = "Remove";
+      del.onclick = () => {
+        card.remove();
+        uploadedIcons = uploadedIcons.filter(i => i.id !== icon.id);
+      };
+
+      const preview = document.createElement("div");
+      preview.className = "uploaded-preview";
+      const previewImg = document.createElement("img");
+      previewImg.src = icon.originalDataUrl;
+      previewImg.style.cssText = "width:52px;height:52px;object-fit:contain;";
+      preview.appendChild(previewImg);
+
+      const nameEl = document.createElement("div");
+      nameEl.className = "uploaded-name";
+      nameEl.textContent = icon.name;
+
+      const sub = document.createElement("div");
+      sub.className = "uploaded-sub";
+      sub.textContent = "PNG icon";
+
+      const actions = document.createElement("div");
+      actions.className = "uploaded-actions";
+
+      const dlPng = document.createElement("button");
+      dlPng.className = "btn-primary";
+      dlPng.textContent = "PNG";
+      dlPng.onclick = async () => {
+        const recolored = await recolorPNG(icon.originalDataUrl, uploadColor, icon.width, icon.height);
+        const a = document.createElement("a");
+        a.href = recolored; a.download = `ac-${icon.name}-${uploadColor.replace("#","")}.png`;
+        document.body.appendChild(a); a.click(); a.remove();
+      };
+
+      actions.appendChild(dlPng);
+      card.appendChild(del);
+      card.appendChild(preview);
+      card.appendChild(nameEl);
+      card.appendChild(sub);
+      card.appendChild(actions);
+      grid.appendChild(card);
+
+      // Apply current color immediately
+      recolorPNG(icon.originalDataUrl, uploadColor, icon.width, icon.height).then(url => {
+        previewImg.src = url;
+      });
+    }
+
+    // Paste SVG code
+    function handlePastedSVG() {
+      const box = document.getElementById("svgPasteBox");
+      const text = box.value.trim();
+      if (!text) return;
+      if (text.startsWith("<svg") || text.includes("<svg ")) {
+        addUploadedIcon("pasted-icon-" + Date.now(), text);
+        box.value = "";
+      } else {
+        alert("Please paste valid SVG code starting with <svg ...>");
+      }
+    }
+
+    // Drag & Drop
+    const uploadZone = document.getElementById("uploadZone");
+    uploadZone.addEventListener("click", (e) => { if (e.target.closest("button")) return; document.getElementById("fileInput").click(); });
+    uploadZone.addEventListener("dragover", e => { e.preventDefault(); uploadZone.classList.add("drag-over"); });
+    uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("drag-over"));
+    uploadZone.addEventListener("drop", e => {
+      e.preventDefault();
+      uploadZone.classList.remove("drag-over");
+      [...e.dataTransfer.files].forEach(processSVGFile);
+    });
+
+    // File browse
+    document.getElementById("fileInput").addEventListener("change", e => {
+      [...e.target.files].forEach(processSVGFile);
+      e.target.value = "";
+    });
+
+    // Global paste (Ctrl+V anywhere on page)
+    document.addEventListener("paste", e => {
+      const active = document.activeElement;
+      if (active && active.id === "svgPasteBox") return; // let textarea handle it
+      const text = e.clipboardData.getData("text");
+      if (text && (text.startsWith("<svg") || text.includes("<svg "))) {
+        addUploadedIcon("pasted-icon-" + Date.now(), text);
+      }
+      // Handle pasted image files
+      const items = e.clipboardData.items;
+      for (const item of items) {
+        if (item.type === "image/png" || item.type === "image/svg+xml") {
+          processSVGFile(item.getAsFile());
+        }
+      }
+    });
+
+    searchBtn.addEventListener("click", renderIcons);
+    searchInput.addEventListener("keydown", e => { if (e.key === "Enter") renderIcons(); });
+    colorSelect.addEventListener("change", () => {
+  const color = getSelectedColor();
+  // Re-color all already-rendered cards instantly (no re-fetch)
+  document.querySelectorAll(".icon-card").forEach(card => {
+    const icon = card._iconData;
+    if (!icon) return;
+    const svgWrap = card.querySelector(".icon-preview div");
+    if (svgWrap) {
+      svgWrap.innerHTML = buildSVGTag(icon, color, 52);
+      const svgEl = svgWrap.querySelector("svg");
+      if (svgEl) { svgEl.setAttribute("width","52"); svgEl.setAttribute("height","52"); svgEl.style.cssText="width:52px!important;height:52px!important;"; }
+    } else {
+      const preview = card.querySelector(".icon-preview");
+      if (preview) preview.innerHTML = `<div style="width:52px;height:52px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${buildSVGTag(icon, color, 52)}</div>`;
+    }
+    const sub = card.querySelector(".icon-sub");
+    if (sub) sub.textContent = `Color: ${color}`;
+  });
+});
+    resetBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      colorSelect.value = "#054E5A";
+      renderIcons();
+    });
+    downloadAllBtn.addEventListener("click", downloadAllVisibleIcons);
+
+    renderIcons();
+  </script>
+</body>
+</html>
